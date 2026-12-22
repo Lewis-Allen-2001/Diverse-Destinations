@@ -30,7 +30,7 @@ Anyone can read reviews. Signed-in people can leave one review per place, and ch
 
 To set it up:
 
-1. In the Supabase SQL Editor, run `supabase/migrations/20261222220000_create_reviews.sql`.
+1. In the Supabase SQL Editor, run `supabase/migrations/20261222231428_create_reviews.sql`.
 2. Go through Clerk's [Connect with Supabase](https://dashboard.clerk.com/setup/supabase) page and copy the Clerk domain it gives you.
 3. In Supabase, under [Authentication > Third-party auth](https://supabase.com/dashboard/project/_/auth/third-party), add Clerk and paste in that domain.
 4. Add the project URL and publishable key to `.env.local` as `SUPABASE_URL` and `SUPABASE_PUBLISHABLE_KEY`.
