@@ -19,6 +19,8 @@ The Locations page needs a server to keep the API key private, so the site has t
 
 Places come from the [Geoapify Places API](https://apidocs.geoapify.com/docs/places/), which uses OpenStreetMap data. The free plan allows 3,000 credits a day. A page of 20 results costs 1 credit, looking up the town costs 1, and opening a place's access details costs 1. Responses are cached for a day.
 
+Anyone can search without an account. To protect the free allowance, each visitor is limited to 60 searches or detail lookups an hour (see `src/lib/rateLimit.js`). Leaving a review needs an account.
+
 The free plan requires the "Powered by Geoapify" link and the OpenStreetMap credit under the results, so please keep them.
 
 ## 🛠️ Note: 

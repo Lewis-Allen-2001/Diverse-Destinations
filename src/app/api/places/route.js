@@ -1,5 +1,6 @@
 import { CATEGORIES } from "@/lib/categories";
 import { MAX_OFFSET, PlacesError, searchPlaces } from "@/lib/geoapify";
+import { checkRateLimit } from "@/lib/rateLimit";
 
 // GET /api/places?q=York&category=food&accessible=1&offset=0
 export async function GET(request) {
@@ -17,6 +18,9 @@ export async function GET(request) {
   if (!Number.isInteger(offset) || offset < 0 || offset > MAX_OFFSET) {
     return Response.json({ error: "Invalid offset." }, { status: 400 });
   }
+
+  const limited = checkRateLimit(request);
+  if (limited) return limited;
 
   try {
     const result = await searchPlaces({

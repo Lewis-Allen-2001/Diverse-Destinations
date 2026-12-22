@@ -1,9 +1,11 @@
 import { clerkMiddleware, createRouteMatcher } from '@clerk/nextjs/server'
 
-const isPublicRoute = createRouteMatcher(['/sign-in(.*)', '/sign-up(.*)'])
+// Everything is public except the routes listed here, which need an account.
+// Add any new review pages or review API routes to this list.
+const needsAccount = createRouteMatcher(['/reviewbiz(.*)'])
 
 export default clerkMiddleware(async (auth, req) => {
-  if (!isPublicRoute(req)) {
+  if (needsAccount(req)) {
     await auth.protect()
   }
 })
