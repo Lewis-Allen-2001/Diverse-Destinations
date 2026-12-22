@@ -6,5 +6,20 @@ Welcome to Diverse Destinations a project dedicated to exploring the world’s m
 
 Each destination is carefully selected based on its accessibility and the inclusive facilities it offers to neurodivergent individuals and people with disabilities. From wheelchair ramps and sensory-friendly spaces to easy-to-navigate public transport and quiet zones, this platform offers tailored insights to help make your travel experience as comfortable and enjoyable as possible.
 
+## Running it locally
+
+1. Install the packages: `npm install`
+2. Copy `.env.example` to `.env.local`.
+3. Create a free project at [Geoapify](https://myprojects.geoapify.com) and paste its key in as `GEOAPIFY_API_KEY`.
+4. Start the site: `npm run dev`
+
+The Locations page needs a server to keep the API key private, so the site has to be hosted somewhere that runs Next.js (such as Vercel), not on GitHub Pages.
+
+## Where the place data comes from
+
+Places come from the [Geoapify Places API](https://apidocs.geoapify.com/docs/places/), which uses OpenStreetMap data. The free plan allows 3,000 credits a day. A page of 20 results costs 1 credit, looking up the town costs 1, and opening a place's access details costs 1. Responses are cached for a day.
+
+The free plan requires the "Powered by Geoapify" link and the OpenStreetMap credit under the results, so please keep them.
+
 ## 🛠️ Note: 
 This project is in the early stages of development, so many features are still being built out and may not function fully yet. We appreciate your patience and support as we continue to grow and improve the platform.
