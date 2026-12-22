@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import PlaceReviews from "./placeReviews";
 
 const WHEELCHAIR = {
   yes: { label: "Wheelchair accessible", style: "bg-green-100 text-green-900" },
@@ -10,6 +11,7 @@ const WHEELCHAIR = {
 
 export default function PlaceCard({ place }) {
   const [open, setOpen] = useState(false);
+  const [opened, setOpened] = useState(false);
   const [details, setDetails] = useState(null);
   const [error, setError] = useState(null);
 
@@ -22,6 +24,7 @@ export default function PlaceCard({ place }) {
       return;
     }
     setOpen(true);
+    setOpened(true);
     if (details) return;
 
     setError(null);
@@ -51,8 +54,14 @@ export default function PlaceCard({ place }) {
           onClick={toggle}
           className="text-blue-700 font-semibold underline focus:outline-none focus:ring-2 focus:ring-blue-600"
         >
-          {open ? "Hide" : "Show"} access details<span className="sr-only"> for {place.name}</span>
+          {open ? "Hide" : "Show"} access details and reviews<span className="sr-only"> for {place.name}</span>
         </button>
+        <a
+          href={`/reviewbiz?place=${place.id}`}
+          className="text-blue-700 font-semibold underline focus:outline-none focus:ring-2 focus:ring-blue-600"
+        >
+          Leave a review<span className="sr-only"> of {place.name}</span>
+        </a>
         <a
           href={`https://www.openstreetmap.org/?mlat=${place.lat}&mlon=${place.lon}#map=18/${place.lat}/${place.lon}`}
           target="_blank"
@@ -67,6 +76,8 @@ export default function PlaceCard({ place }) {
         {error && <p className="text-red-800">{error}</p>}
         {!details && !error && <p>Loading…</p>}
         {details && <Details details={details} />}
+        <h3 className="mt-4 mb-1 text-lg font-bold">Reviews</h3>
+        {opened && <PlaceReviews placeId={place.id} />}
       </div>
     </li>
   );

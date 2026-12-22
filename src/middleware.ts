@@ -1,7 +1,8 @@
 import { clerkMiddleware, createRouteMatcher } from '@clerk/nextjs/server'
 
 // Everything is public except the routes listed here, which need an account.
-// Add any new review pages or review API routes to this list.
+// /api/reviews is not listed because it checks for itself, so that it can send
+// back a clear error message instead of a redirect.
 const needsAccount = createRouteMatcher(['/reviewbiz(.*)'])
 
 export default clerkMiddleware(async (auth, req) => {

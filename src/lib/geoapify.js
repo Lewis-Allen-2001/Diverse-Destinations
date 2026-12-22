@@ -158,6 +158,10 @@ function safeWebsite(value) {
   }
 }
 
+export function isPlaceId(value) {
+  return typeof value === "string" && /^[0-9a-f]{10,600}$/i.test(value);
+}
+
 export async function getPlaceDetails(id) {
   const data = await geoapify("/v2/place-details", { id, features: "details", lang: "en" });
   const p = data.features?.[0]?.properties;
@@ -174,7 +178,14 @@ export async function getPlaceDetails(id) {
     ...p.datasource?.raw,
   };
 
+  const isToilet = p.categories?.some((category) => category.startsWith("amenity.toilet"));
+
   return {
+    id,
+    name: p.name || (isToilet ? "Public toilet" : p.address_line1 || "Unnamed place"),
+    address: p.address_line2 || p.formatted || "",
+    lat: p.lat,
+    lon: p.lon,
     access: DETAIL_TAGS.map(([tag, label]) => ({ label, value: toText(tags[tag]) })).filter(
       (item) => item.value
     ),

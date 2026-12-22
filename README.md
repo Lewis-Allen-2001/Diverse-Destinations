@@ -11,7 +11,8 @@ Each destination is carefully selected based on its accessibility and the inclus
 1. Install the packages: `npm install`
 2. Copy `.env.example` to `.env.local`.
 3. Create a free project at [Geoapify](https://myprojects.geoapify.com) and paste its key in as `GEOAPIFY_API_KEY`.
-4. Start the site: `npm run dev`
+4. Add your Clerk keys, and set up Supabase as described under "Reviews" below.
+5. Start the site: `npm run dev`
 
 The Locations page needs a server to keep the API key private, so the site has to be hosted somewhere that runs Next.js (such as Vercel), not on GitHub Pages.
 
@@ -22,6 +23,19 @@ Places come from the [Geoapify Places API](https://apidocs.geoapify.com/docs/pla
 Anyone can search without an account. To protect the free allowance, each visitor is limited to 60 searches or detail lookups an hour (see `src/lib/rateLimit.js`). Leaving a review needs an account.
 
 The free plan requires the "Powered by Geoapify" link and the OpenStreetMap credit under the results, so please keep them.
+
+## Reviews
+
+Anyone can read reviews. Signed-in people can leave one review per place, and change or delete it later. Reviews are stored in Supabase, and row level security means people can only change their own.
+
+To set it up:
+
+1. In the Supabase SQL Editor, run `supabase/migrations/20261222220000_create_reviews.sql`.
+2. Go through Clerk's [Connect with Supabase](https://dashboard.clerk.com/setup/supabase) page and copy the Clerk domain it gives you.
+3. In Supabase, under [Authentication > Third-party auth](https://supabase.com/dashboard/project/_/auth/third-party), add Clerk and paste in that domain.
+4. Add the project URL and publishable key to `.env.local` as `SUPABASE_URL` and `SUPABASE_PUBLISHABLE_KEY`.
+
+To take a review off the site, open the `reviews` table in Supabase and set `hidden` to true.
 
 ## 🛠️ Note: 
 This project is in the early stages of development, so many features are still being built out and may not function fully yet. We appreciate your patience and support as we continue to grow and improve the platform.

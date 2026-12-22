@@ -1,0 +1,74 @@
+"use client";
+
+import { useEffect, useState } from "react";
+import { REVIEW_QUESTIONS } from "@/lib/reviewQuestions";
+
+// For example "Quiet (3), Loud (1)", or null if nobody answered.
+function summarise(reviews, key, answers) {
+  const parts = Object.entries(answers)
+    .map(([value, label]) => ({ label, count: reviews.filter((review) => review[key] === value).length }))
+    .filter(({ count }) => count > 0)
+    .sort((a, b) => b.count - a.count)
+    .map(({ label, count }) => `${label} (${count})`);
+  return parts.length ? parts.join(", ") : null;
+}
+
+export default function PlaceReviews({ placeId }) {
+  const [reviews, setReviews] = useState(null);
+  const [error, setError] = useState(null);
+
+  useEffect(() => {
+    let cancelled = false;
+    async function load() {
+      try {
+        const response = await fetch(`/api/places/${placeId}/reviews`);
+        const data = await response.json().catch(() => null);
+        if (!response.ok || !data) throw new Error(data?.error);
+        if (!cancelled) setReviews(data.reviews);
+      } catch (err) {
+        if (!cancelled) setError(err.message || "We couldn't load the reviews.");
+      }
+    }
+    load();
+    return () => {
+      cancelled = true;
+    };
+  }, [placeId]);
+
+  if (error) return <p className="text-red-800">{error}</p>;
+  if (!reviews) return <p>Loading reviews…</p>;
+  if (reviews.length === 0) return <p>No reviews yet. If you&apos;ve been here, yours would be the first.</p>;
+
+  const summary = Object.entries(REVIEW_QUESTIONS)
+    .map(([key, { label, answers }]) => ({ label, value: summarise(reviews, key, answers) }))
+    .filter(({ value }) => value);
+  const comments = reviews.filter((review) => review.comment);
+
+  return (
+    <>
+      <p>{reviews.length === 1 ? "From 1 review" : `From the latest ${reviews.length} reviews`}</p>
+      {summary.length > 0 && (
+        <dl className="mt-2 grid gap-x-4 gap-y-1 sm:grid-cols-[max-content_1fr]">
+          {summary.map(({ label, value }) => (
+            <div key={label} className="contents">
+              <dt className="font-semibold">{label}</dt>
+              <dd>{value}</dd>
+            </div>
+          ))}
+        </dl>
+      )}
+      {comments.length > 0 && (
+        <ul className="mt-3 grid gap-3">
+          {comments.map((review) => (
+            <li key={review.id} className="border-l-4 border-gray-300 pl-3">
+              <p className="whitespace-pre-line break-words">{review.comment}</p>
+              <p className="text-sm text-gray-700">
+                {new Date(review.updated_at).toLocaleDateString("en-GB", { month: "long", year: "numeric" })}
+              </p>
+            </li>
+          ))}
+        </ul>
+      )}
+    </>
+  );
+}
