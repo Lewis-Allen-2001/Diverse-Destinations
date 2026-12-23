@@ -46,8 +46,9 @@ export async function getPlaceReviews(placeId) {
   );
 }
 
-// Returns { [placeId]: { physical, sensory, total } } for the places that have
-// been rated. Either rating can be null, and total is the number of reviews.
+// Returns { [placeId]: { overall, physical, sensory, total } } for the places
+// that have been rated. A rating is null if nobody answered its questions,
+// overall needs both of the others, and total is the number of reviews.
 export async function getPlaceStars(placeIds) {
   if (placeIds.length === 0) return {};
   const rows = check(

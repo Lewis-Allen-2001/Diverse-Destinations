@@ -138,8 +138,9 @@ export default function PlaceSearch() {
       )}
 
       <p className="mt-6 text-sm text-gray-700">
-        Star ratings come from visitors&apos; reviews. Physical access is about getting in and around without steps.
-        Sensory comfort is about quiet space, noise, lighting and crowds, which matter to many neurodivergent people.
+        Star ratings come from visitors&apos; reviews. Physical access is about step-free access and accessible
+        toilets. Sensory comfort is about quiet space, noise, lighting and crowds, which matter to many
+        neurodivergent people. The overall rating is the average of the two.
       </p>
       <p className="mt-2 text-sm text-gray-700">
         Access information is added by volunteers and can be missing or out of date. Please check with the
