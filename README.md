@@ -28,7 +28,7 @@ The free plan requires the "Powered by Geoapify" link and the OpenStreetMap cred
 
 Anyone can read reviews. Signed-in people can leave one review per place, and change or delete it later. Reviews are stored in Supabase, and row level security means people can only change their own.
 
-The search results show two star ratings for each place, worked out from its reviews: physical access (step-free access) and sensory comfort (quiet space, noise, lighting and crowds). The best answer scores 5, the middle one 3 and the worst 1, and each rating is the average. "Not sure" is skipped. The scoring is in the `get_place_stars` function in `supabase/migrations`.
+The search results show star ratings for each place, worked out from its reviews: physical access (step-free access and accessible toilet) and sensory comfort (quiet space, noise, lighting and crowds). The best answer scores 5, the middle one 3 and the worst 1, and each rating is the average. "Not sure" is skipped. The overall rating is the average of the two, and only shows once both have been rated. The scoring is in the newest version of the `get_place_stars` function in `supabase/migrations`.
 
 To set it up:
 

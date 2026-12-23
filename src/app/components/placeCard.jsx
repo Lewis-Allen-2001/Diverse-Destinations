@@ -89,6 +89,7 @@ function PlaceStars({ stars }) {
   if (!stars) return <p className="mt-2">No star ratings yet</p>;
 
   const ratings = [
+    ...(stars.overall ? [{ label: "Overall rating", value: stars.overall }] : []),
     { label: "Physical access", value: stars.physical },
     { label: "Sensory comfort", value: stars.sensory },
   ];
