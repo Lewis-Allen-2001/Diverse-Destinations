@@ -14,7 +14,7 @@ async function loadPlace(placeId) {
   }
 }
 
-// /reviewbiz?place=<Geoapify place_id>. The middleware makes sure people are signed in.
+// /reviewbiz?place=<Geoapify place_id>. src/proxy.ts makes sure people are signed in.
 export default async function LeaveAReview({ searchParams }) {
   const { place: placeId } = await searchParams;
   const { place, review, error } = isPlaceId(placeId) ? await loadPlace(placeId) : {};
