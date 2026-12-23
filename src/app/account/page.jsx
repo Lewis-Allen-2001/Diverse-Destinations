@@ -40,7 +40,7 @@ function FindPlaces() {
   return (
     <Link
       href="/locations"
-      className="text-blue-700 font-semibold underline focus:outline-none focus:ring-2 focus:ring-blue-600"
+      className="text-blue-700 font-semibold underline focus:outline-hidden focus:ring-2 focus:ring-blue-600"
     >
       Find a place
     </Link>
@@ -52,7 +52,7 @@ export default async function Account() {
   const { profile, favourites, reviews, error } = await loadAccount();
 
   return (
-    <main className="bg-gradient-to-r from-purple-400 via-pink-500 to-red-500 min-h-screen py-10 px-4">
+    <main className="bg-gradient-to-r from-purple-700 via-pink-700 to-red-700 min-h-screen py-10 px-4">
       <div className="max-w-3xl mx-auto space-y-6">
         <h1 className="text-center text-4xl font-bold text-white">My account</h1>
 

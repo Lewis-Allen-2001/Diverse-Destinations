@@ -6,6 +6,7 @@ import { callApi } from "@/lib/callApi";
 import { monthAndYear } from "@/lib/format";
 import { REVIEW_QUESTIONS } from "@/lib/reviewQuestions";
 import Avatar from "./avatar";
+import ReportButton from "./reportButton";
 
 // For example "Quiet (3), Loud (1)", or null if nobody answered.
 function summarise(reviews, key, answers) {
@@ -28,7 +29,7 @@ function Reviewer({ review }) {
       <p>
         <Link
           href={`/users/${review.username}`}
-          className="text-blue-700 font-semibold underline focus:outline-none focus:ring-2 focus:ring-blue-600"
+          className="text-blue-700 font-semibold underline focus:outline-hidden focus:ring-2 focus:ring-blue-600"
         >
           {review.username}
         </Link>
@@ -86,6 +87,7 @@ export default function PlaceReviews({ placeId }) {
             <li key={review.id} className="border-l-4 border-gray-300 pl-3">
               <Reviewer review={review} />
               <p className="mt-1 whitespace-pre-line break-words">{review.comment}</p>
+              <ReportButton reviewId={review.id} about={review.username ? `by ${review.username}` : `starting “${review.comment.slice(0, 40)}”`} />
             </li>
           ))}
         </ul>

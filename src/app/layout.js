@@ -7,6 +7,7 @@ import "./globals.css";
 
 import  NavBar  from "./components/navbar";
 import Header from "./components/header";
+import Footer from "./components/footer";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -31,9 +32,16 @@ export default function RootLayout({ children }) {
       <body
         className={`${geistSans.variable} ${geistMono.variable} antialiased`}
       >
+        <a
+          href="#content"
+          className="sr-only focus:not-sr-only focus:block focus:bg-white focus:p-3 focus:font-semibold focus:text-blue-800 focus:underline"
+        >
+          Skip to main content
+        </a>
         <Header />
         <NavBar />
-        {children}
+        <div id="content" tabIndex={-1} className="focus:outline-hidden">{children}</div>
+        <Footer />
       </body>
     </html>
     </ClerkProvider>

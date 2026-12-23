@@ -28,7 +28,7 @@ export default async function PublicProfile({ params }) {
   if (!profile && !error) notFound();
 
   return (
-    <main className="bg-gradient-to-r from-purple-400 via-pink-500 to-red-500 min-h-screen py-10 px-4">
+    <main className="bg-gradient-to-r from-purple-700 via-pink-700 to-red-700 min-h-screen py-10 px-4">
       <div className="max-w-3xl mx-auto bg-white text-gray-900 p-6 rounded-lg shadow-lg">
         {error ? (
           <p role="alert" className="font-semibold text-red-800">{error}</p>

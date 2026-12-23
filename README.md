@@ -32,6 +32,8 @@ The search results show star ratings for each place, worked out from its reviews
 
 To take a review off the site, open the `reviews` table in Supabase and set `hidden` to true.
 
+Anyone can report a review. To see reports, run `select * from private.reported_reviews;` in the Supabase SQL Editor. Once you've dealt with one, delete it from the `reports` table. The site doesn't email you about new reports yet, so check regularly.
+
 ## Accounts
 
 Signed-in people have an account page at `/account`. They can change their picture and username there, and see their favourites and reviews. Favourites are private.
@@ -43,6 +45,10 @@ Clerk stores pictures and sign-in details. Usernames and favourites are in the `
 People can delete their account from the same page. That removes their profile, reviews and favourites from Supabase, then their Clerk account. To make it the only way, turn off "Allow users to delete their accounts" in the [Clerk Dashboard](https://dashboard.clerk.com/~/user-authentication/user-and-authentication?user_auth_tab=user-profile). If you delete someone from the Clerk Dashboard yourself, delete their rows from the `profiles`, `reviews` and `favourites` tables too.
 
 To take a profile off the site, open the `profiles` table in Supabase and set `hidden` to true. Their reviews stay, but become anonymous.
+
+## Privacy and terms
+
+`/privacy` and `/terms` are drafts. Before going live, fill in your details and set `IS_DRAFT` to false in `src/lib/siteDetails.js`, and have both pages checked. If you add a new service or start collecting something new, update the privacy page too.
 
 ## Setting up Supabase
 

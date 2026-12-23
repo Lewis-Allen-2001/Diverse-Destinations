@@ -36,7 +36,7 @@ export default function FavouriteButton({ place }) {
         type="button"
         aria-disabled={busy}
         onClick={toggle}
-        className="flex items-center gap-2 text-left text-blue-700 font-semibold underline aria-disabled:text-gray-600 focus:outline-none focus:ring-2 focus:ring-blue-600"
+        className="flex items-center gap-2 text-left text-blue-700 font-semibold underline aria-disabled:text-gray-600 focus:outline-hidden focus:ring-2 focus:ring-blue-600"
       >
         <svg
           viewBox="0 0 24 24"

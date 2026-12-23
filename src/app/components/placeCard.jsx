@@ -78,13 +78,13 @@ export default function PlaceCard({ place, heading: Heading = "h2", startOpen = 
           aria-expanded={open}
           aria-controls={panelId}
           onClick={toggle}
-          className="text-left text-blue-700 font-semibold underline focus:outline-none focus:ring-2 focus:ring-blue-600"
+          className="text-left text-blue-700 font-semibold underline focus:outline-hidden focus:ring-2 focus:ring-blue-600"
         >
           {open ? "Hide" : "Show"} access details and reviews<span className="sr-only"> for {place.name}</span>
         </button>
         <a
           href={`/reviewbiz?place=${place.id}`}
-          className="text-blue-700 font-semibold underline focus:outline-none focus:ring-2 focus:ring-blue-600"
+          className="text-blue-700 font-semibold underline focus:outline-hidden focus:ring-2 focus:ring-blue-600"
         >
           Leave a review<span className="sr-only"> of {place.name}</span>
         </a>
@@ -92,7 +92,7 @@ export default function PlaceCard({ place, heading: Heading = "h2", startOpen = 
           href={mapUrl(place)}
           target="_blank"
           rel="noopener noreferrer"
-          className="text-blue-700 font-semibold underline focus:outline-none focus:ring-2 focus:ring-blue-600"
+          className="text-blue-700 font-semibold underline focus:outline-hidden focus:ring-2 focus:ring-blue-600"
         >
           View map<span className="sr-only"> of {place.name} (opens in a new tab)</span>
         </a>
