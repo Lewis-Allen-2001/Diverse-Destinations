@@ -1,6 +1,7 @@
 // Server-side only: this file reads the secret API key, so only import it from
 // API routes, never from a "use client" component.
 import { CATEGORIES } from "./categories";
+import { SiteError } from "./errors";
 
 const BASE_URL = "https://api.geoapify.com";
 const ONE_DAY = 60 * 60 * 24;
@@ -14,17 +15,10 @@ export const MAX_OFFSET = 500;
 const AREA_TYPES = ["country", "state", "county", "city", "postcode", "district", "suburb"];
 const CIRCLE_METRES = 3000;
 
-export class PlacesError extends Error {
-  constructor(message, status) {
-    super(message);
-    this.status = status;
-  }
-}
-
 async function geoapify(path, params) {
   const apiKey = process.env.GEOAPIFY_API_KEY;
   if (!apiKey) {
-    throw new PlacesError(
+    throw new SiteError(
       "Place search is not set up yet. Add GEOAPIFY_API_KEY to .env.local and restart the server.",
       503
     );
@@ -39,19 +33,19 @@ async function geoapify(path, params) {
       signal: AbortSignal.timeout(10000),
     });
   } catch {
-    throw new PlacesError("The places service did not respond. Please try again.", 502);
+    throw new SiteError("The places service did not respond. Please try again.", 502);
   }
 
   if (!response.ok) {
     // Never log the URL: it contains the API key.
     console.error(`Geoapify ${path} returned ${response.status}`);
     if (response.status === 401 || response.status === 403) {
-      throw new PlacesError("The places service rejected the API key. Check GEOAPIFY_API_KEY.", 502);
+      throw new SiteError("The places service rejected the API key. Check GEOAPIFY_API_KEY.", 502);
     }
     if (response.status === 429) {
-      throw new PlacesError("Too many searches right now. Please try again in a minute.", 429);
+      throw new SiteError("Too many searches right now. Please try again in a minute.", 429);
     }
-    throw new PlacesError("The places service had a problem. Please try again.", 502);
+    throw new SiteError("The places service had a problem. Please try again.", 502);
   }
 
   return response.json();
@@ -73,7 +67,7 @@ export async function searchPlaces({ query, category, accessibleOnly, offset }) 
   });
   const area = geo.results?.[0];
   if (!area) {
-    throw new PlacesError(`We couldn't find "${query}". Check the spelling, or add a country.`, 404);
+    throw new SiteError(`We couldn't find "${query}". Check the spelling, or add a country.`, 404);
   }
 
   const filter = AREA_TYPES.includes(area.result_type)
@@ -162,10 +156,16 @@ export function isPlaceId(value) {
   return typeof value === "string" && /^[0-9a-f]{10,600}$/i.test(value);
 }
 
+// Returns the placeId from a request's JSON, or throws if it isn't one.
+export function readPlaceId(body) {
+  if (!isPlaceId(body?.placeId)) throw new SiteError("Invalid place.", 400);
+  return body.placeId;
+}
+
 export async function getPlaceDetails(id) {
   const data = await geoapify("/v2/place-details", { id, features: "details", lang: "en" });
   const p = data.features?.[0]?.properties;
-  if (!p) throw new PlacesError("We couldn't find details for that place.", 404);
+  if (!p) throw new SiteError("We couldn't find details for that place.", 404);
 
   // The original OpenStreetMap tags hold more than Geoapify's own fields, but
   // are not guaranteed to be there, so fall back to those fields.

@@ -1,15 +1,21 @@
 import { auth } from "@clerk/nextjs/server";
-import { getPlaceDetails, isPlaceId, PlacesError } from "@/lib/geoapify";
-import { getOwnReview, ReviewsError } from "@/lib/reviews";
+import { SiteError } from "@/lib/errors";
+import { getPlaceDetails, isPlaceId } from "@/lib/geoapify";
+import { getOwnProfile } from "@/lib/profiles";
+import { getOwnReview } from "@/lib/reviews";
 import ReviewForm from "../components/reviewForm";
 
 async function loadPlace(placeId) {
   const { getToken } = await auth();
   try {
-    const [place, review] = await Promise.all([getPlaceDetails(placeId), getOwnReview(getToken, placeId)]);
-    return { place, review };
+    const [place, review, profile] = await Promise.all([
+      getPlaceDetails(placeId),
+      getOwnReview(getToken, placeId),
+      getOwnProfile(getToken),
+    ]);
+    return { place, review, username: profile?.isPublic && !profile.hidden ? profile.username : null };
   } catch (error) {
-    if (error instanceof PlacesError || error instanceof ReviewsError) return { error: error.message };
+    if (error instanceof SiteError) return { error: error.message };
     throw error;
   }
 }
@@ -17,7 +23,7 @@ async function loadPlace(placeId) {
 // /reviewbiz?place=<Geoapify place_id>. src/proxy.ts makes sure people are signed in.
 export default async function LeaveAReview({ searchParams }) {
   const { place: placeId } = await searchParams;
-  const { place, review, error } = isPlaceId(placeId) ? await loadPlace(placeId) : {};
+  const { place, review, username, error } = isPlaceId(placeId) ? await loadPlace(placeId) : {};
 
   return (
     <main className="bg-gradient-to-r from-purple-400 via-pink-500 to-red-500 min-h-screen py-10 px-4">
@@ -29,9 +35,9 @@ export default async function LeaveAReview({ searchParams }) {
         <div className="bg-white text-gray-900 p-6 rounded-lg shadow-lg text-left">
           {place && (
             <>
-              <h2 className="text-2xl font-bold">{place.name}</h2>
+              <h2 className="break-words text-2xl font-bold">{place.name}</h2>
               <p className="mb-6">{place.address}</p>
-              <ReviewForm placeId={placeId} review={review} />
+              <ReviewForm placeId={placeId} review={review} username={username} />
             </>
           )}
           {error && <p role="alert" className="font-semibold text-red-800">{error}</p>}

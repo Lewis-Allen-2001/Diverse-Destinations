@@ -11,7 +11,7 @@ Each destination is carefully selected based on its accessibility and the inclus
 1. Install the packages: `npm install`
 2. Copy `.env.example` to `.env.local`.
 3. Create a free project at [Geoapify](https://myprojects.geoapify.com) and paste its key in as `GEOAPIFY_API_KEY`.
-4. Add your Clerk keys, and set up Supabase as described under "Reviews" below.
+4. Add your Clerk keys, and set up Supabase as described under "Setting up Supabase" below.
 5. Start the site: `npm run dev`
 
 The Locations page needs a server to keep the API key private, so the site has to be hosted somewhere that runs Next.js (such as Vercel), not on GitHub Pages.
@@ -20,7 +20,7 @@ The Locations page needs a server to keep the API key private, so the site has t
 
 Places come from the [Geoapify Places API](https://apidocs.geoapify.com/docs/places/), which uses OpenStreetMap data. The free plan allows 3,000 credits a day. A page of 20 results costs 1 credit, looking up the town costs 1, and opening a place's access details costs 1. Responses are cached for a day.
 
-Anyone can search without an account. To protect the free allowance, each visitor is limited to 60 searches or detail lookups an hour (see `src/lib/rateLimit.js`). Leaving a review needs an account.
+Anyone can search without an account. To protect the free allowance, each visitor is limited to 60 searches or detail lookups an hour (see `src/lib/rateLimit.js`). Leaving a review and saving favourites need an account.
 
 The free plan requires the "Powered by Geoapify" link and the OpenStreetMap credit under the results, so please keep them.
 
@@ -30,14 +30,24 @@ Anyone can read reviews. Signed-in people can leave one review per place, and ch
 
 The search results show star ratings for each place, worked out from its reviews: physical access (step-free access and accessible toilet) and sensory comfort (quiet space, noise, lighting and crowds). The best answer scores 5, the middle one 3 and the worst 1, and each rating is the average. "Not sure" is skipped. The overall rating is the average of the two, and only shows once both have been rated. The scoring is in the newest version of the `get_place_stars` function in `supabase/migrations`.
 
-To set it up:
+To take a review off the site, open the `reviews` table in Supabase and set `hidden` to true.
+
+## Accounts
+
+Signed-in people have an account page at `/account`. They can change their picture and username there, and see their favourites and reviews. Favourites are private.
+
+Reviews are anonymous unless the person makes their profile public. Then their username and picture show on all their reviews, and `/users/<username>` lists every place they've reviewed. Turning it off makes their reviews anonymous again. The site reads reviews from the `public_reviews` view, which only includes the names of people with public profiles.
+
+Clerk stores pictures and sign-in details. Usernames and favourites are in the `profiles` and `favourites` tables in Supabase.
+
+To take a profile off the site, open the `profiles` table in Supabase and set `hidden` to true. Their reviews stay, but become anonymous.
+
+## Setting up Supabase
 
 1. In the Supabase SQL Editor, run the files in `supabase/migrations`, oldest first.
 2. Go through Clerk's [Connect with Supabase](https://dashboard.clerk.com/setup/supabase) page and copy the Clerk domain it gives you.
 3. In Supabase, under [Authentication > Third-party auth](https://supabase.com/dashboard/project/_/auth/third-party), add Clerk and paste in that domain.
 4. Add the project URL and publishable key to `.env.local` as `SUPABASE_URL` and `SUPABASE_PUBLISHABLE_KEY`.
-
-To take a review off the site, open the `reviews` table in Supabase and set `hidden` to true.
 
 ## 🛠️ Note: 
 This project is in the early stages of development, so many features are still being built out and may not function fully yet. We appreciate your patience and support as we continue to grow and improve the platform.

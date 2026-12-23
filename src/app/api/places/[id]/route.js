@@ -1,4 +1,5 @@
-import { getPlaceDetails, isPlaceId, PlacesError } from "@/lib/geoapify";
+import { errorResponse } from "@/lib/errors";
+import { getPlaceDetails, isPlaceId } from "@/lib/geoapify";
 import { checkRateLimit } from "@/lib/rateLimit";
 
 // GET /api/places/<Geoapify place_id>
@@ -14,9 +15,6 @@ export async function GET(request, { params }) {
   try {
     return Response.json(await getPlaceDetails(id));
   } catch (error) {
-    if (error instanceof PlacesError) {
-      return Response.json({ error: error.message }, { status: error.status });
-    }
-    throw error;
+    return errorResponse(error);
   }
 }
