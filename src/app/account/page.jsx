@@ -4,6 +4,7 @@ import { SiteError } from "@/lib/errors";
 import { getFavourites } from "@/lib/favourites";
 import { getOwnProfile } from "@/lib/profiles";
 import { addStars, getOwnReviews } from "@/lib/reviews";
+import DeleteAccountButton from "../components/deleteAccountButton";
 import PlaceCard from "../components/placeCard";
 import ProfileForm from "../components/profileForm";
 import ReviewList from "../components/reviewList";
@@ -87,6 +88,13 @@ export default async function Account() {
 
         <Section title="Email, password and security">
           <SignInDetailsButton />
+        </Section>
+
+        <Section title="Delete my account">
+          <p className="mb-4">
+            This deletes your account, profile, reviews and favourites for good. It can&apos;t be undone.
+          </p>
+          <DeleteAccountButton />
         </Section>
       </div>
     </main>
