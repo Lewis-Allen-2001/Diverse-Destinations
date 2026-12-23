@@ -14,7 +14,7 @@ export const REVIEW_QUESTIONS = {
   quiet_space: {
     question: "Was there somewhere quiet to take a break?",
     label: "Quiet space",
-    answers: { yes: "Yes", no: "No" },
+    answers: { yes: "Yes", moderate: "Moderate", no: "No" },
   },
   noise: {
     question: "How noisy was it?",
