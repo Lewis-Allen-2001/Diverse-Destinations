@@ -1,3 +1,5 @@
+export const metadata = { title: "Our mission" };
+
 export default function OurMission() {
     return(
         <>

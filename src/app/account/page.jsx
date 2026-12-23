@@ -10,7 +10,7 @@ import ProfileForm from "../components/profileForm";
 import ReviewList from "../components/reviewList";
 import SignInDetailsButton from "../components/signInDetailsButton";
 
-export const metadata = { title: "My account | Diverse Destinations" };
+export const metadata = { title: "My account" };
 
 async function loadAccount() {
   const { getToken } = await auth();
