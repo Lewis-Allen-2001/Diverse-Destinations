@@ -1,6 +1,20 @@
 import { CATEGORIES } from "@/lib/categories";
 import { MAX_OFFSET, PlacesError, searchPlaces } from "@/lib/geoapify";
 import { checkRateLimit } from "@/lib/rateLimit";
+import { getPlaceRatings, ReviewsError } from "@/lib/reviews";
+
+// Adds each place's average star rating, or null if nobody has rated it yet.
+// If ratings can't be loaded the places are returned without them, so that a
+// problem with reviews never stops people searching.
+async function addRatings(places) {
+  try {
+    const ratings = await getPlaceRatings(places.map((place) => place.id));
+    return places.map((place) => ({ ...place, rating: ratings[place.id] ?? null }));
+  } catch (error) {
+    if (error instanceof ReviewsError) return places;
+    throw error;
+  }
+}
 
 // GET /api/places?q=York&category=food&accessible=1&offset=0
 export async function GET(request) {
@@ -29,7 +43,7 @@ export async function GET(request) {
       accessibleOnly: params.get("accessible") === "1",
       offset,
     });
-    return Response.json(result);
+    return Response.json({ ...result, places: await addRatings(result.places) });
   } catch (error) {
     if (error instanceof PlacesError) {
       return Response.json({ error: error.message }, { status: error.status });

@@ -28,9 +28,11 @@ The free plan requires the "Powered by Geoapify" link and the OpenStreetMap cred
 
 Anyone can read reviews. Signed-in people can leave one review per place, and change or delete it later. Reviews are stored in Supabase, and row level security means people can only change their own.
 
+Each review gets a star rating from its answers about step-free access, quiet space, noise, lighting and crowds. The best answer scores 5, the middle one 3 and the worst 1, and the rating is the average. "Not sure" is skipped. The search results show the average for each place. The scoring is the `rating` column in `supabase/migrations`.
+
 To set it up:
 
-1. In the Supabase SQL Editor, run `supabase/migrations/20261222231428_create_reviews.sql`.
+1. In the Supabase SQL Editor, run the files in `supabase/migrations`, oldest first.
 2. Go through Clerk's [Connect with Supabase](https://dashboard.clerk.com/setup/supabase) page and copy the Clerk domain it gives you.
 3. In Supabase, under [Authentication > Third-party auth](https://supabase.com/dashboard/project/_/auth/third-party), add Clerk and paste in that domain.
 4. Add the project URL and publishable key to `.env.local` as `SUPABASE_URL` and `SUPABASE_PUBLISHABLE_KEY`.

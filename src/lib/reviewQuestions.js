@@ -14,7 +14,7 @@ export const REVIEW_QUESTIONS = {
   quiet_space: {
     question: "Was there somewhere quiet to take a break?",
     label: "Quiet space",
-    answers: { yes: "Yes", no: "No" },
+    answers: { yes: "Yes", moderate: "Moderate", no: "No" },
   },
   noise: {
     question: "How noisy was it?",
@@ -32,5 +32,9 @@ export const REVIEW_QUESTIONS = {
     answers: { calm: "Calm", moderate: "Moderate", busy: "Busy" },
   },
 };
+
+// The answers that make up the star rating. The scores are worked out in the
+// database: see the rating column in supabase/migrations.
+export const RATING_BASIS = "step-free access, quiet space, noise, lighting and crowds";
 
 export const MAX_COMMENT_LENGTH = 1000;

@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { MAX_COMMENT_LENGTH, REVIEW_QUESTIONS } from "@/lib/reviewQuestions";
+import { MAX_COMMENT_LENGTH, RATING_BASIS, REVIEW_QUESTIONS } from "@/lib/reviewQuestions";
 
 const EMPTY = Object.fromEntries([...Object.keys(REVIEW_QUESTIONS), "comment"].map((key) => [key, ""]));
 
@@ -63,8 +63,12 @@ export default function ReviewForm({ placeId, review }) {
   return (
     <form onSubmit={handleSubmit} className="grid gap-6">
       <p>
-        Skip anything you&apos;re not sure about. Reviews are public. We don&apos;t show your name, but please
-        don&apos;t include medical details or anything else you want to keep private.
+        Skip anything you&apos;re not sure about. Your answers about {RATING_BASIS} are turned into a star rating
+        for this place.
+      </p>
+      <p>
+        Reviews are public. We don&apos;t show your name, but please don&apos;t include medical details or anything
+        else you want to keep private.
       </p>
 
       {Object.entries(REVIEW_QUESTIONS).map(([key, { question, answers }]) => (
