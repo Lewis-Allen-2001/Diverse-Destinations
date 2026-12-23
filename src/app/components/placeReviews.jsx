@@ -1,7 +1,11 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect, useState } from "react";
+import { callApi } from "@/lib/callApi";
+import { monthAndYear } from "@/lib/format";
 import { REVIEW_QUESTIONS } from "@/lib/reviewQuestions";
+import Avatar from "./avatar";
 
 // For example "Quiet (3), Loud (1)", or null if nobody answered.
 function summarise(reviews, key, answers) {
@@ -13,6 +17,27 @@ function summarise(reviews, key, answers) {
   return parts.length ? parts.join(", ") : null;
 }
 
+// Reviews only have a username if the person made their profile public.
+function Reviewer({ review }) {
+  const date = monthAndYear(review.updated_at);
+  if (!review.username) return <p className="text-sm text-gray-700">Anonymous, {date}</p>;
+
+  return (
+    <div className="flex items-center gap-2 text-sm text-gray-700">
+      <Avatar username={review.username} url={review.avatar_url} size={32} />
+      <p>
+        <Link
+          href={`/users/${review.username}`}
+          className="text-blue-700 font-semibold underline focus:outline-none focus:ring-2 focus:ring-blue-600"
+        >
+          {review.username}
+        </Link>
+        , {date}
+      </p>
+    </div>
+  );
+}
+
 export default function PlaceReviews({ placeId }) {
   const [reviews, setReviews] = useState(null);
   const [error, setError] = useState(null);
@@ -21,12 +46,10 @@ export default function PlaceReviews({ placeId }) {
     let cancelled = false;
     async function load() {
       try {
-        const response = await fetch(`/api/places/${placeId}/reviews`);
-        const data = await response.json().catch(() => null);
-        if (!response.ok || !data) throw new Error(data?.error);
+        const data = await callApi(`/api/places/${placeId}/reviews`);
         if (!cancelled) setReviews(data.reviews);
       } catch (err) {
-        if (!cancelled) setError(err.message || "We couldn't load the reviews.");
+        if (!cancelled) setError(err.message);
       }
     }
     load();
@@ -61,10 +84,8 @@ export default function PlaceReviews({ placeId }) {
         <ul className="mt-3 grid gap-3">
           {comments.map((review) => (
             <li key={review.id} className="border-l-4 border-gray-300 pl-3">
-              <p className="whitespace-pre-line break-words">{review.comment}</p>
-              <p className="text-sm text-gray-700">
-                {new Date(review.updated_at).toLocaleDateString("en-GB", { month: "long", year: "numeric" })}
-              </p>
+              <Reviewer review={review} />
+              <p className="mt-1 whitespace-pre-line break-words">{review.comment}</p>
             </li>
           ))}
         </ul>

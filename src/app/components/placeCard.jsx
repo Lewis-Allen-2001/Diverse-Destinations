@@ -1,6 +1,9 @@
 "use client";
 
 import { useState } from "react";
+import { callApi } from "@/lib/callApi";
+import { mapUrl } from "@/lib/format";
+import FavouriteButton from "./favouriteButton";
 import PlaceReviews from "./placeReviews";
 import StarRating from "./starRating";
 
@@ -10,13 +13,15 @@ const WHEELCHAIR = {
   unknown: { label: "Wheelchair access not confirmed", style: "bg-gray-200 text-gray-900" },
 };
 
-export default function PlaceCard({ place }) {
+// heading is the level that fits the page the card is on.
+export default function PlaceCard({ place, heading: Heading = "h2" }) {
   const [open, setOpen] = useState(false);
   const [opened, setOpened] = useState(false);
   const [details, setDetails] = useState(null);
   const [error, setError] = useState(null);
 
-  const wheelchair = WHEELCHAIR[place.wheelchair] ?? WHEELCHAIR.unknown;
+  // Favourites are saved without this. It's in their access details instead.
+  const wheelchair = WHEELCHAIR[place.wheelchair];
   const panelId = `details-${place.id}`;
 
   async function toggle() {
@@ -30,31 +35,31 @@ export default function PlaceCard({ place }) {
 
     setError(null);
     try {
-      const response = await fetch(`/api/places/${place.id}`);
-      const data = await response.json().catch(() => null);
-      if (!response.ok || !data) throw new Error(data?.error);
-      setDetails(data);
+      setDetails(await callApi(`/api/places/${place.id}`));
     } catch (err) {
-      setError(err.message || "We couldn't load the details. Please try again.");
+      setError(err.message);
     }
   }
 
   return (
-    <li className="border border-gray-300 rounded-lg p-4">
-      <h2 className="text-xl font-bold">{place.name}</h2>
+    <li className="min-w-0 break-words border border-gray-300 rounded-lg p-4">
+      <Heading className="text-xl font-bold">{place.name}</Heading>
       <p>{place.address}</p>
       {place.stars !== undefined && <PlaceStars stars={place.stars} />}
-      <p className={`mt-2 inline-block rounded px-2 py-1 text-sm font-semibold ${wheelchair.style}`}>
-        {wheelchair.label}
-      </p>
+      {wheelchair && (
+        <p className={`mt-2 inline-block rounded px-2 py-1 text-sm font-semibold ${wheelchair.style}`}>
+          {wheelchair.label}
+        </p>
+      )}
 
+      <FavouriteButton place={place} />
       <div className="mt-3 flex flex-wrap gap-x-6 gap-y-2">
         <button
           type="button"
           aria-expanded={open}
           aria-controls={panelId}
           onClick={toggle}
-          className="text-blue-700 font-semibold underline focus:outline-none focus:ring-2 focus:ring-blue-600"
+          className="text-left text-blue-700 font-semibold underline focus:outline-none focus:ring-2 focus:ring-blue-600"
         >
           {open ? "Hide" : "Show"} access details and reviews<span className="sr-only"> for {place.name}</span>
         </button>
@@ -65,7 +70,7 @@ export default function PlaceCard({ place }) {
           Leave a review<span className="sr-only"> of {place.name}</span>
         </a>
         <a
-          href={`https://www.openstreetmap.org/?mlat=${place.lat}&mlon=${place.lon}#map=18/${place.lat}/${place.lon}`}
+          href={mapUrl(place)}
           target="_blank"
           rel="noopener noreferrer"
           className="text-blue-700 font-semibold underline focus:outline-none focus:ring-2 focus:ring-blue-600"

@@ -1,10 +1,11 @@
 "use client";
 
 import { useRef, useState } from "react";
+import { callApi } from "@/lib/callApi";
 import { CATEGORIES } from "@/lib/categories";
 import PlaceCard from "./placeCard";
 
-async function fetchPlaces(search, offset) {
+function fetchPlaces(search, offset) {
   const params = new URLSearchParams({
     q: search.query,
     category: search.category,
@@ -12,12 +13,7 @@ async function fetchPlaces(search, offset) {
   });
   if (search.accessibleOnly) params.set("accessible", "1");
 
-  const response = await fetch(`/api/places?${params}`);
-  const data = await response.json().catch(() => null);
-  if (!response.ok || !data) {
-    throw new Error(data?.error ?? "Something went wrong. Please try again.");
-  }
-  return data;
+  return callApi(`/api/places?${params}`);
 }
 
 export default function PlaceSearch() {

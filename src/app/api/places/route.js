@@ -1,17 +1,20 @@
+import { auth } from "@clerk/nextjs/server";
 import { CATEGORIES } from "@/lib/categories";
-import { MAX_OFFSET, PlacesError, searchPlaces } from "@/lib/geoapify";
+import { errorResponse, SiteError } from "@/lib/errors";
+import { getFavouriteIds } from "@/lib/favourites";
+import { MAX_OFFSET, searchPlaces } from "@/lib/geoapify";
 import { checkRateLimit } from "@/lib/rateLimit";
-import { getPlaceStars, ReviewsError } from "@/lib/reviews";
+import { addStars } from "@/lib/reviews";
 
-// Adds each place's star ratings, or null if nobody has rated it yet. If they
-// can't be loaded the places are returned without them, so that a problem with
-// reviews never stops people searching.
-async function addStars(places) {
+// The IDs of the signed-in person's favourites. It's empty if they can't be
+// loaded, so that a problem with favourites never stops people searching.
+async function loadFavouriteIds() {
+  const { userId, getToken } = await auth();
+  if (!userId) return new Set();
   try {
-    const stars = await getPlaceStars(places.map((place) => place.id));
-    return places.map((place) => ({ ...place, stars: stars[place.id] ?? null }));
+    return await getFavouriteIds(getToken);
   } catch (error) {
-    if (error instanceof ReviewsError) return places;
+    if (error instanceof SiteError) return new Set();
     throw error;
   }
 }
@@ -43,11 +46,12 @@ export async function GET(request) {
       accessibleOnly: params.get("accessible") === "1",
       offset,
     });
-    return Response.json({ ...result, places: await addStars(result.places) });
+    const [places, favourites] = await Promise.all([addStars(result.places), loadFavouriteIds()]);
+    return Response.json({
+      ...result,
+      places: places.map((place) => ({ ...place, favourite: favourites.has(place.id) })),
+    });
   } catch (error) {
-    if (error instanceof PlacesError) {
-      return Response.json({ error: error.message }, { status: error.status });
-    }
-    throw error;
+    return errorResponse(error);
   }
 }

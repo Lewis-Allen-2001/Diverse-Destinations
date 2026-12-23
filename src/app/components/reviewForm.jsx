@@ -1,6 +1,8 @@
 "use client";
 
+import Link from "next/link";
 import { useState } from "react";
+import { callApi } from "@/lib/callApi";
 import { MAX_COMMENT_LENGTH, REVIEW_QUESTIONS } from "@/lib/reviewQuestions";
 
 const EMPTY = Object.fromEntries([...Object.keys(REVIEW_QUESTIONS), "comment"].map((key) => [key, ""]));
@@ -10,7 +12,8 @@ function toFormValues(review) {
   return Object.fromEntries(Object.keys(EMPTY).map((key) => [key, review[key] ?? ""]));
 }
 
-export default function ReviewForm({ placeId, review }) {
+// username is null if this person's reviews are anonymous.
+export default function ReviewForm({ placeId, review, username }) {
   const [values, setValues] = useState(() => toFormValues(review));
   const [hasReview, setHasReview] = useState(Boolean(review));
   const [busy, setBusy] = useState(false);
@@ -27,16 +30,10 @@ export default function ReviewForm({ placeId, review }) {
     setMessage(null);
     setError(null);
     try {
-      const response = await fetch("/api/reviews", {
-        method,
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ ...body, placeId }),
-      });
-      const data = await response.json().catch(() => null);
-      if (!response.ok) throw new Error(data?.error);
+      await callApi("/api/reviews", { method, body: { ...body, placeId } });
       return true;
     } catch (err) {
-      setError(err.message || "Something went wrong. Please try again.");
+      setError(err.message);
       return false;
     } finally {
       setBusy(false);
@@ -67,8 +64,15 @@ export default function ReviewForm({ placeId, review }) {
         and sensory comfort.
       </p>
       <p>
-        Reviews are public. We don&apos;t show your name, but please don&apos;t include medical details or anything
-        else you want to keep private.
+        Reviews are public. {username ? `Yours will show your username, ${username}.` : "Yours will be anonymous."}{" "}
+        You can change this in{" "}
+        <Link
+          href="/account"
+          className="text-blue-700 font-semibold underline focus:outline-none focus:ring-2 focus:ring-blue-600"
+        >
+          your account
+        </Link>
+        . Please don&apos;t include medical details or anything else you want to keep private.
       </p>
 
       {Object.entries(REVIEW_QUESTIONS).map(([key, { question, answers }]) => (
