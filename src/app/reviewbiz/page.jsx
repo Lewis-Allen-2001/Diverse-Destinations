@@ -5,6 +5,8 @@ import { getOwnProfile } from "@/lib/profiles";
 import { getOwnReview } from "@/lib/reviews";
 import ReviewForm from "../components/reviewForm";
 
+export const metadata = { title: "Leave a review" };
+
 async function loadPlace(placeId) {
   const { getToken } = await auth();
   try {

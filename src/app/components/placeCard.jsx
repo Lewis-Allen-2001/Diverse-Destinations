@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { callApi } from "@/lib/callApi";
 import { mapUrl } from "@/lib/format";
 import FavouriteButton from "./favouriteButton";
@@ -13,10 +13,16 @@ const WHEELCHAIR = {
   unknown: { label: "Wheelchair access not confirmed", style: "bg-gray-200 text-gray-900" },
 };
 
-// heading is the level that fits the page the card is on.
-export default function PlaceCard({ place, heading: Heading = "h2" }) {
-  const [open, setOpen] = useState(false);
-  const [opened, setOpened] = useState(false);
+// heading is the level that fits the page the card is on. startOpen shows the
+// details straight away and scrolls to the card. onToggle is told when the
+// details are opened or closed.
+export default function PlaceCard({ place, heading: Heading = "h2", startOpen = false, onToggle }) {
+  const card = useRef(null);
+  const [startedOpen] = useState(startOpen);
+  const [open, setOpen] = useState(startOpen);
+  // How many times the details have been asked for. Opening the card again
+  // only asks again if there was an error.
+  const [attempts, setAttempts] = useState(startOpen ? 1 : 0);
   const [details, setDetails] = useState(null);
   const [error, setError] = useState(null);
 
@@ -24,25 +30,38 @@ export default function PlaceCard({ place, heading: Heading = "h2" }) {
   const wheelchair = WHEELCHAIR[place.wheelchair];
   const panelId = `details-${place.id}`;
 
-  async function toggle() {
-    if (open) {
-      setOpen(false);
-      return;
-    }
-    setOpen(true);
-    setOpened(true);
-    if (details) return;
+  useEffect(() => {
+    if (startedOpen) card.current.scrollIntoView();
+  }, [startedOpen]);
 
-    setError(null);
-    try {
-      setDetails(await callApi(`/api/places/${place.id}`));
-    } catch (err) {
-      setError(err.message);
+  useEffect(() => {
+    if (attempts === 0) return;
+    let cancelled = false;
+    async function load() {
+      try {
+        const data = await callApi(`/api/places/${place.id}`);
+        if (!cancelled) setDetails(data);
+      } catch (err) {
+        if (!cancelled) setError(err.message);
+      }
+    }
+    load();
+    return () => {
+      cancelled = true;
+    };
+  }, [attempts, place.id]);
+
+  function toggle() {
+    onToggle?.(!open);
+    setOpen(!open);
+    if (!open && (attempts === 0 || error)) {
+      setError(null);
+      setAttempts(attempts + 1);
     }
   }
 
   return (
-    <li className="min-w-0 break-words border border-gray-300 rounded-lg p-4">
+    <li ref={card} className="min-w-0 break-words border border-gray-300 rounded-lg p-4">
       <Heading className="text-xl font-bold">{place.name}</Heading>
       <p>{place.address}</p>
       {place.stars !== undefined && <PlaceStars stars={place.stars} />}
@@ -84,7 +103,7 @@ export default function PlaceCard({ place, heading: Heading = "h2" }) {
         {!details && !error && <p>Loading…</p>}
         {details && <Details details={details} />}
         <h3 className="mt-4 mb-1 text-lg font-bold">Reviews</h3>
-        {opened && <PlaceReviews placeId={place.id} />}
+        {attempts > 0 && <PlaceReviews placeId={place.id} />}
       </div>
     </li>
   );

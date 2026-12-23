@@ -8,7 +8,7 @@ import ReviewList from "../../components/reviewList";
 // Asks search engines to leave profiles out of their results.
 export async function generateMetadata({ params }) {
   const { username } = await params;
-  return { title: `${username}'s reviews | Diverse Destinations`, robots: { index: false } };
+  return { title: `${username}'s reviews`, robots: { index: false } };
 }
 
 async function loadProfile(username) {

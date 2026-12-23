@@ -2,7 +2,7 @@ import Link from "next/link";
 import HomeCountdown from "../components/homeCountdown";
 
 export const metadata = {
-  title: "Your account has been deleted | Diverse Destinations",
+  title: "Your account has been deleted",
   robots: { index: false },
 };
 

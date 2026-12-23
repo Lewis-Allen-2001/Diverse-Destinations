@@ -1,6 +1,11 @@
+import { connection } from "next/server";
 import PlaceSearch from "../components/placeSearch";
 
-export default function Locations() {
+export const metadata = { title: "Find places" };
+
+export default async function Locations() {
+    // PlaceSearch reads the page's address, which isn't known until someone visits.
+    await connection();
     return(
         <main className="bg-gradient-to-r from-purple-400 via-pink-500 to-red-500 min-h-screen py-10 px-4">
             <div className="max-w-3xl mx-auto">
