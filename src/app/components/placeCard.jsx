@@ -43,7 +43,7 @@ export default function PlaceCard({ place }) {
     <li className="border border-gray-300 rounded-lg p-4">
       <h2 className="text-xl font-bold">{place.name}</h2>
       <p>{place.address}</p>
-      {place.rating !== undefined && <AverageRating rating={place.rating} />}
+      {place.stars !== undefined && <PlaceStars stars={place.stars} />}
       <p className={`mt-2 inline-block rounded px-2 py-1 text-sm font-semibold ${wheelchair.style}`}>
         {wheelchair.label}
       </p>
@@ -85,21 +85,27 @@ export default function PlaceCard({ place }) {
   );
 }
 
-function AverageRating({ rating }) {
+function PlaceStars({ stars }) {
+  if (!stars) return <p className="mt-2">No star ratings yet</p>;
+
+  const ratings = [
+    { label: "Physical access", value: stars.physical },
+    { label: "Sensory comfort", value: stars.sensory },
+  ];
   return (
-    <p className="mt-2 flex flex-wrap items-center gap-x-2">
-      <span className="font-semibold">Accessibility rating:</span>
-      {rating ? (
-        <>
-          <StarRating value={rating.average} />
-          <span>
-            {rating.average} out of 5 ({rating.total} {rating.total === 1 ? "review" : "reviews"})
-          </span>
-        </>
-      ) : (
-        <span>not rated yet</span>
-      )}
-    </p>
+    <>
+      <dl className="mt-2 grid gap-x-4 gap-y-1 sm:grid-cols-[max-content_1fr]">
+        {ratings.map(({ label, value }) => (
+          <div key={label} className="contents">
+            <dt className="font-semibold">{label}</dt>
+            <dd>{value ? <StarRating value={value} /> : "Not rated yet"}</dd>
+          </div>
+        ))}
+      </dl>
+      <p className="text-sm text-gray-700">
+        From {stars.total} {stars.total === 1 ? "review" : "reviews"}
+      </p>
+    </>
   );
 }
 

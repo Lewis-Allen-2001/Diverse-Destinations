@@ -27,14 +27,17 @@ function StarRow({ filled }) {
 }
 
 // Five stars filled up to the value, with part-filled stars for ratings such
-// as 4.3. Hidden from screen readers, so always put the number next to it.
+// as 4.3. Screen readers skip the stars and read the number.
 export default function StarRating({ value }) {
   return (
-    <span aria-hidden="true" className="relative inline-block text-amber-700">
-      <StarRow filled={false} />
-      <span className="absolute inset-y-0 left-0 overflow-hidden" style={{ width: `${(value / 5) * 100}%` }}>
-        <StarRow filled />
+    <span className="flex items-center gap-x-2">
+      <span aria-hidden="true" className="relative inline-block text-amber-700">
+        <StarRow filled={false} />
+        <span className="absolute inset-y-0 left-0 overflow-hidden" style={{ width: `${(value / 5) * 100}%` }}>
+          <StarRow filled />
+        </span>
       </span>
+      {value} out of 5
     </span>
   );
 }
