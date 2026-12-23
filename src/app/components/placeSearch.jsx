@@ -2,7 +2,6 @@
 
 import { useRef, useState } from "react";
 import { CATEGORIES } from "@/lib/categories";
-import { RATING_BASIS } from "@/lib/reviewQuestions";
 import PlaceCard from "./placeCard";
 
 async function fetchPlaces(search, offset) {
@@ -139,7 +138,8 @@ export default function PlaceSearch() {
       )}
 
       <p className="mt-6 text-sm text-gray-700">
-        Accessibility ratings come from visitors&apos; answers about {RATING_BASIS}.
+        Star ratings come from visitors&apos; reviews. Physical access is about getting in and around without steps.
+        Sensory comfort is about quiet space, noise, lighting and crowds, which matter to many neurodivergent people.
       </p>
       <p className="mt-2 text-sm text-gray-700">
         Access information is added by volunteers and can be missing or out of date. Please check with the

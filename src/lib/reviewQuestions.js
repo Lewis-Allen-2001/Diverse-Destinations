@@ -1,5 +1,7 @@
 // The questions on the review form. Each key is a column in the reviews table,
 // so changing a key or an answer also needs a change in supabase/migrations.
+// The answers are also scored there to give each place its star ratings: see
+// the get_place_stars function.
 export const REVIEW_QUESTIONS = {
   step_free: {
     question: "Could you get in and around without steps?",
@@ -32,9 +34,5 @@ export const REVIEW_QUESTIONS = {
     answers: { calm: "Calm", moderate: "Moderate", busy: "Busy" },
   },
 };
-
-// The answers that make up the star rating. The scores are worked out in the
-// database: see the rating column in supabase/migrations.
-export const RATING_BASIS = "step-free access, quiet space, noise, lighting and crowds";
 
 export const MAX_COMMENT_LENGTH = 1000;

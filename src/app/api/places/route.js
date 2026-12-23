@@ -1,15 +1,15 @@
 import { CATEGORIES } from "@/lib/categories";
 import { MAX_OFFSET, PlacesError, searchPlaces } from "@/lib/geoapify";
 import { checkRateLimit } from "@/lib/rateLimit";
-import { getPlaceRatings, ReviewsError } from "@/lib/reviews";
+import { getPlaceStars, ReviewsError } from "@/lib/reviews";
 
-// Adds each place's average star rating, or null if nobody has rated it yet.
-// If ratings can't be loaded the places are returned without them, so that a
-// problem with reviews never stops people searching.
-async function addRatings(places) {
+// Adds each place's star ratings, or null if nobody has rated it yet. If they
+// can't be loaded the places are returned without them, so that a problem with
+// reviews never stops people searching.
+async function addStars(places) {
   try {
-    const ratings = await getPlaceRatings(places.map((place) => place.id));
-    return places.map((place) => ({ ...place, rating: ratings[place.id] ?? null }));
+    const stars = await getPlaceStars(places.map((place) => place.id));
+    return places.map((place) => ({ ...place, stars: stars[place.id] ?? null }));
   } catch (error) {
     if (error instanceof ReviewsError) return places;
     throw error;
@@ -43,7 +43,7 @@ export async function GET(request) {
       accessibleOnly: params.get("accessible") === "1",
       offset,
     });
-    return Response.json({ ...result, places: await addRatings(result.places) });
+    return Response.json({ ...result, places: await addStars(result.places) });
   } catch (error) {
     if (error instanceof PlacesError) {
       return Response.json({ error: error.message }, { status: error.status });
