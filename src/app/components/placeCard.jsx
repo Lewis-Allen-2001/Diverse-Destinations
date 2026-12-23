@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import PlaceReviews from "./placeReviews";
+import StarRating from "./starRating";
 
 const WHEELCHAIR = {
   yes: { label: "Wheelchair accessible", style: "bg-green-100 text-green-900" },
@@ -42,6 +43,7 @@ export default function PlaceCard({ place }) {
     <li className="border border-gray-300 rounded-lg p-4">
       <h2 className="text-xl font-bold">{place.name}</h2>
       <p>{place.address}</p>
+      {place.rating !== undefined && <AverageRating rating={place.rating} />}
       <p className={`mt-2 inline-block rounded px-2 py-1 text-sm font-semibold ${wheelchair.style}`}>
         {wheelchair.label}
       </p>
@@ -80,6 +82,24 @@ export default function PlaceCard({ place }) {
         {opened && <PlaceReviews placeId={place.id} />}
       </div>
     </li>
+  );
+}
+
+function AverageRating({ rating }) {
+  return (
+    <p className="mt-2 flex flex-wrap items-center gap-x-2">
+      <span className="font-semibold">Accessibility rating:</span>
+      {rating ? (
+        <>
+          <StarRating value={rating.average} />
+          <span>
+            {rating.average} out of 5 ({rating.total} {rating.total === 1 ? "review" : "reviews"})
+          </span>
+        </>
+      ) : (
+        <span>not rated yet</span>
+      )}
+    </p>
   );
 }
 

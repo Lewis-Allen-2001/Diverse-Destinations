@@ -4,6 +4,7 @@ import { MAX_COMMENT_LENGTH, REVIEW_QUESTIONS } from "./reviewQuestions";
 
 const ANSWER_COLUMNS = [...Object.keys(REVIEW_QUESTIONS), "comment"].join(", ");
 const MAX_REVIEWS_SHOWN = 50;
+const RATINGS_TIMEOUT_MS = 3000;
 
 export class ReviewsError extends Error {
   constructor(message, status) {
@@ -38,11 +39,22 @@ export async function getPlaceReviews(placeId) {
   return check(
     await supabase()
       .from("reviews")
-      .select(`id, updated_at, ${ANSWER_COLUMNS}`)
+      .select(`id, updated_at, rating, ${ANSWER_COLUMNS}`)
       .eq("place_id", placeId)
       .order("updated_at", { ascending: false })
       .limit(MAX_REVIEWS_SHOWN)
   );
+}
+
+// Returns { [placeId]: { average, total } } for the places that have ratings.
+export async function getPlaceRatings(placeIds) {
+  if (placeIds.length === 0) return {};
+  const rows = check(
+    await supabase()
+      .rpc("get_place_ratings", { place_ids: placeIds })
+      .abortSignal(AbortSignal.timeout(RATINGS_TIMEOUT_MS))
+  );
+  return Object.fromEntries(rows.map(({ place_id, average, total }) => [place_id, { average, total }]));
 }
 
 // Row level security limits this to the signed-in person's own review.

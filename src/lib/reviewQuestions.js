@@ -33,4 +33,8 @@ export const REVIEW_QUESTIONS = {
   },
 };
 
+// The answers that make up the star rating. The scores are worked out in the
+// database: see the rating column in supabase/migrations.
+export const RATING_BASIS = "step-free access, quiet space, noise, lighting and crowds";
+
 export const MAX_COMMENT_LENGTH = 1000;

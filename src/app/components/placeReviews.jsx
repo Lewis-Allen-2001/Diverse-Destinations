@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { REVIEW_QUESTIONS } from "@/lib/reviewQuestions";
+import StarRating from "./starRating";
 
 // For example "Quiet (3), Loud (1)", or null if nobody answered.
 function summarise(reviews, key, answers) {
@@ -61,6 +62,12 @@ export default function PlaceReviews({ placeId }) {
         <ul className="mt-3 grid gap-3">
           {comments.map((review) => (
             <li key={review.id} className="border-l-4 border-gray-300 pl-3">
+              {review.rating && (
+                <p className="flex items-center gap-x-2">
+                  <StarRating value={review.rating} />
+                  <span>{review.rating} out of 5</span>
+                </p>
+              )}
               <p className="whitespace-pre-line break-words">{review.comment}</p>
               <p className="text-sm text-gray-700">
                 {new Date(review.updated_at).toLocaleDateString("en-GB", { month: "long", year: "numeric" })}
