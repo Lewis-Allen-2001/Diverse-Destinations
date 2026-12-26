@@ -9,7 +9,7 @@ export async function getFavourites(getToken) {
   const rows = check(
     await supabase(getToken)
       .from("favourites")
-      .select("id:place_id, name:place_name, address:place_address, lat, lon")
+      .select("id:place_id, name:place_name, address:place_address, lat, lon, wiki, kind")
       .order("created_at", { ascending: false })
   );
   return rows.map((place) => ({ ...place, favourite: true }));
@@ -33,6 +33,8 @@ export async function addFavourite(getToken, place) {
           place_address: place.address,
           lat: place.lat,
           lon: place.lon,
+          wiki: place.wiki,
+          kind: place.kind,
         },
         { onConflict: "user_id,place_id", ignoreDuplicates: true }
       )

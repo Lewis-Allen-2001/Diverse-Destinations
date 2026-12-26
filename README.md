@@ -42,9 +42,21 @@ Reviews are anonymous unless the person makes their profile public. Then their u
 
 Clerk stores pictures and sign-in details. Usernames and favourites are in the `profiles` and `favourites` tables in Supabase.
 
-People can delete their account from the same page. That removes their profile, reviews and favourites from Supabase, then their Clerk account. To make it the only way, turn off "Allow users to delete their accounts" in the [Clerk Dashboard](https://dashboard.clerk.com/~/user-authentication/user-and-authentication?user_auth_tab=user-profile). If you delete someone from the Clerk Dashboard yourself, delete their rows from the `profiles`, `reviews` and `favourites` tables too.
+People can delete their account from the same page. That removes their profile, reviews, photos and favourites from Supabase, then their Clerk account. To make it the only way, turn off "Allow users to delete their accounts" in the [Clerk Dashboard](https://dashboard.clerk.com/~/user-authentication/user-and-authentication?user_auth_tab=user-profile). If you delete someone from the Clerk Dashboard yourself, delete their rows from the `profiles`, `reviews` and `favourites` tables too, and remove their photos as described below.
 
 To take a profile off the site, open the `profiles` table in Supabase and set `hidden` to true. Their reviews stay, but become anonymous.
+
+## Photos of places
+
+Well-known places show a photo from Wikimedia Commons, with the photographer's name and licence. It's found through the link OpenStreetMap has to Wikidata, so no key is needed.
+
+Signed-in people can send in a photo of a place that doesn't have one. Nobody else can see it until you approve it:
+
+1. In Supabase, open the `place_photos` table and find the rows where `approved` is false.
+2. Look at the photo in Storage, in the `place-photos` bucket. Its file name is the row's `id`.
+3. If it's fine, set `approved` to true. If not, delete the file and then the row.
+
+Visitors' photos are shown instead of Wikimedia ones. The site doesn't email you about new photos yet, so check regularly.
 
 ## Privacy and terms
 

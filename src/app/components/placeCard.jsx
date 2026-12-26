@@ -3,7 +3,9 @@
 import { useEffect, useRef, useState } from "react";
 import { callApi } from "@/lib/callApi";
 import { mapUrl } from "@/lib/format";
+import AddPhotoButton from "./addPhotoButton";
 import FavouriteButton from "./favouriteButton";
+import PlacePhoto from "./placePhoto";
 import PlaceReviews from "./placeReviews";
 import StarRating from "./starRating";
 
@@ -62,16 +64,21 @@ export default function PlaceCard({ place, heading: Heading = "h2", startOpen = 
 
   return (
     <li ref={card} className="min-w-0 break-words border border-gray-300 rounded-lg p-4">
-      <Heading className="text-xl font-bold">{place.name}</Heading>
-      <p>{place.address}</p>
-      {place.stars !== undefined && <PlaceStars stars={place.stars} />}
-      {wheelchair && (
-        <p className={`mt-2 inline-block rounded px-2 py-1 text-sm font-semibold ${wheelchair.style}`}>
-          {wheelchair.label}
-        </p>
-      )}
+      <div className="flex flex-col gap-4 sm:flex-row">
+        <PlacePhoto photo={place.photo} kind={place.kind} />
+        <div className="min-w-0">
+          <Heading className="text-xl font-bold">{place.name}</Heading>
+          <p>{place.address}</p>
+          {place.stars !== undefined && <PlaceStars stars={place.stars} />}
+          {wheelchair && (
+            <p className={`mt-2 inline-block rounded px-2 py-1 text-sm font-semibold ${wheelchair.style}`}>
+              {wheelchair.label}
+            </p>
+          )}
 
-      <FavouriteButton place={place} />
+          <FavouriteButton place={place} />
+        </div>
+      </div>
       <div className="mt-3 flex flex-wrap gap-x-6 gap-y-2">
         <button
           type="button"
@@ -96,6 +103,7 @@ export default function PlaceCard({ place, heading: Heading = "h2", startOpen = 
         >
           View map<span className="sr-only"> of {place.name} (opens in a new tab)</span>
         </a>
+        {!place.photo && <AddPhotoButton place={place} />}
       </div>
 
       <div id={panelId} hidden={!open} aria-live="polite" className="mt-3">

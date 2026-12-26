@@ -27,6 +27,10 @@ const SECTIONS = [
             The town or postcode you search for is sent to Geoapify, which finds the places. We don&apos;t tell them
             who you are. We keep the results for a day so that the next search is quicker.
           </li>
+          <li>
+            Some photos of places come straight from Wikimedia, the charity behind Wikipedia. Like any website your
+            browser loads something from, they can see your IP address.
+          </li>
           <li>Search terms also appear in the page&apos;s address, so they&apos;ll be in your browser history.</li>
         </ul>
       </>
@@ -42,7 +46,7 @@ const SECTIONS = [
           <li>your name, email address and picture from Google, if you sign in with Google</li>
           <li>when you sign in, and details of the device and connection you used, to keep your account safe</li>
           <li>your username, your picture, and whether your profile is public</li>
-          <li>your reviews and your list of favourites</li>
+          <li>your reviews, your list of favourites, and any photos of places you send us</li>
         </ul>
       </>
     ),
@@ -62,6 +66,15 @@ const SECTIONS = [
         </p>
         <p>Your email address, real name and favourites are never shown to other visitors.</p>
       </>
+    ),
+  },
+  {
+    title: "Photos of places",
+    content: (
+      <p>
+        We check photos before they go on the site, and we don&apos;t show who sent them. We remove hidden details,
+        such as where and when a photo was taken. You can remove your photos in your account.
+      </p>
     ),
   },
   {
@@ -88,7 +101,7 @@ const SECTIONS = [
     content: (
       <ul>
         <li>
-          <strong>To provide what you signed up for</strong> (contract): your account, profile, reviews and favourites.
+          <strong>To provide what you signed up for</strong> (contract): your account, profile, reviews, photos and favourites.
         </li>
         <li>
           <strong>To keep the site safe and working</strong> (legitimate interests): limiting overuse, sign-in
@@ -109,7 +122,7 @@ const SECTIONS = [
             the Data Privacy Framework.
           </li>
           <li>
-            <strong>Supabase</strong> stores profiles, reviews, favourites and reports, in Ireland.
+            <strong>Supabase</strong> stores profiles, reviews, photos, favourites and reports, in Ireland.
           </li>
           <li>
             <strong>Geoapify</strong> finds places. It only gets the search, not who made it.
@@ -123,7 +136,7 @@ const SECTIONS = [
     content: (
       <p>
         Until you delete it. You can delete your account at the bottom of the My account page. That deletes your
-        profile, reviews, favourites and sign-in details straight away. Copies may stay in our suppliers&apos; backups
+        profile, reviews, photos, favourites and sign-in details straight away. Copies may stay in our suppliers&apos; backups
         for a short time.
       </p>
     ),
