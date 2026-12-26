@@ -1,6 +1,6 @@
 import { auth } from "@clerk/nextjs/server";
 import { isPhotoId } from "@/lib/photoRules";
-import { getPhotoFile } from "@/lib/photos";
+import { getApprovedPhotoFile, getPhotoFile } from "@/lib/photos";
 
 function send(file, cacheControl) {
   return new Response(file, {
@@ -14,7 +14,7 @@ export async function GET(_request, { params }) {
   const { id } = await params;
   if (!isPhotoId(id)) return new Response(null, { status: 404 });
 
-  const approved = await getPhotoFile(id);
+  const approved = await getApprovedPhotoFile(id);
   if (approved) return send(approved, "public, max-age=3600");
 
   const { userId, getToken } = await auth();

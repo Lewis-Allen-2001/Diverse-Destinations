@@ -6,8 +6,22 @@ import { getWikimediaPhotos } from "./wikimedia";
 
 const BUCKET = "place-photos";
 const TIMEOUT_MS = 3000;
-const ALREADY_EXISTS = "23505";
-const MAX_BYTES = 2 * 1024 * 1024; // The same as the bucket's own limit.
+const MAX_BYTES = 300 * 1024; // The same as the bucket's own limit.
+
+// Why Supabase can turn a photo down. The PH ones are our own limits, set in
+// supabase/migrations to stay inside its free plan.
+const REFUSALS = {
+  23505: "You've already sent a photo of this place. To change it, remove it in My account first.",
+  PH001: "You have 5 photos waiting to be checked. Please send more once we've looked at those.",
+  PH002: "We can't take any more photos at the moment. Sorry about that.",
+};
+
+// Approved photos stay in memory for an hour, so that popular ones aren't
+// fetched from Supabase for every visitor. Its free plan limits how much we can
+// fetch each month. At up to 300 KB each, 200 photos is at most 60 MB.
+const KEEP_MS = 60 * 60 * 1000;
+const MAX_KEPT = 200;
+const kept = new Map();
 
 const fileName = (photoId) => `${photoId}.jpg`;
 
@@ -78,9 +92,8 @@ export async function savePhoto(getToken, place, { bytes, description }) {
     .insert({ place_id: place.id, place_name: place.name, description })
     .select("id")
     .single();
-  if (result.error?.code === ALREADY_EXISTS) {
-    throw new SiteError("You've already sent a photo of this place. To change it, remove it in My account first.", 409);
-  }
+  const refusal = REFUSALS[result.error?.code];
+  if (refusal) throw new SiteError(refusal, 409);
   const { id } = check(result);
 
   const { error } = await client.storage.from(BUCKET).upload(fileName(id), bytes, { contentType: "image/jpeg" });
@@ -89,6 +102,19 @@ export async function savePhoto(getToken, place, { bytes, description }) {
     await client.from("place_photos").delete().eq("id", id);
     throw new SiteError("We couldn't save your photo. Please try again.", 502);
   }
+}
+
+export async function getApprovedPhotoFile(photoId) {
+  const saved = kept.get(photoId);
+  if (saved?.until > Date.now()) return saved.file;
+
+  kept.delete(photoId);
+  const file = await getPhotoFile(photoId);
+  if (file) {
+    if (kept.size >= MAX_KEPT) kept.delete(kept.keys().next().value); // The oldest.
+    kept.set(photoId, { file, until: Date.now() + KEEP_MS });
+  }
+  return file;
 }
 
 // Row level security limits the rest to photos that person is allowed to see
@@ -111,10 +137,11 @@ export async function getOwnPhotos(getToken) {
 export async function removePhotos(getToken, photoIds) {
   if (photoIds.length === 0) return;
   const client = supabase(getToken);
-  const { error } = await client.storage.from(BUCKET).remove(photoIds.map(fileName));
+  const { data, error } = await client.storage.from(BUCKET).remove(photoIds.map(fileName));
   if (error) {
     console.error(`Supabase storage: ${error.message}`);
     throw new SiteError("Something went wrong on our side. Please try again.", 502);
   }
+  for (const { name } of data) kept.delete(name.replace(".jpg", ""));
   check(await client.from("place_photos").delete().in("id", photoIds));
 }

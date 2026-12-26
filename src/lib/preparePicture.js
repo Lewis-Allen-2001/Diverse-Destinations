@@ -21,7 +21,7 @@ async function redraw(file, maxSize, choosePart) {
     context.fillRect(0, 0, canvas.width, canvas.height);
     context.drawImage(image, left, top, width, height, 0, 0, canvas.width, canvas.height);
 
-    const blob = await new Promise((resolve) => canvas.toBlob(resolve, "image/jpeg", 0.85));
+    const blob = await new Promise((resolve) => canvas.toBlob(resolve, "image/jpeg", 0.8));
     return new File([blob], "picture.jpg", { type: "image/jpeg" });
   } catch {
     throw new Error("We couldn't open that picture. Please try a JPEG or PNG.");
@@ -40,5 +40,5 @@ export function cropPicture(file) {
 
 // The whole picture, made smaller, for photos of places.
 export function shrinkPicture(file) {
-  return redraw(file, 1280, (width, height) => ({ left: 0, top: 0, width, height }));
+  return redraw(file, 800, (width, height) => ({ left: 0, top: 0, width, height }));
 }
