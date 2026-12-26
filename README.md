@@ -56,6 +56,10 @@ Signed-in people can send in a photo of a place that doesn't have one. Nobody el
 2. Look at the photo in Storage, in the `place-photos` bucket. Its file name is the row's `id`.
 3. If it's fine, set `approved` to true. If not, delete the file and then the row.
 
+If you delete an approved photo, it can take up to two hours to disappear for everyone.
+
+To stay inside Supabase's free plan, photos are shrunk to 800 pixels and 300 KB at most, each person can have 5 waiting to be checked, and the site stops taking new ones at 2,000. The limits are in `supabase/migrations`. You can see how much you're using in Supabase under your organization's **Usage** page.
+
 Visitors' photos are shown instead of Wikimedia ones. The site doesn't email you about new photos yet, so check regularly.
 
 ## Privacy and terms
