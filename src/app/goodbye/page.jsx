@@ -12,7 +12,7 @@ export default function Goodbye() {
     <main className="bg-gradient-to-r from-purple-700 via-pink-700 to-red-700 min-h-screen py-10 px-4">
       <div className="max-w-3xl mx-auto bg-white text-gray-900 p-6 rounded-lg shadow-lg">
         <h1 className="mb-4 text-4xl font-bold">Your account has been deleted</h1>
-        <p>Your profile, reviews and favourites are gone too. You can still search for places without an account.</p>
+        <p>Your profile, reviews, photos and favourites are gone too. You can still search for places without an account.</p>
         <HomeCountdown seconds={10} />
         <Link
           href="/locations"

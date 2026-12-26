@@ -3,6 +3,7 @@ import { CATEGORIES } from "@/lib/categories";
 import { errorResponse, SiteError } from "@/lib/errors";
 import { getFavouriteIds } from "@/lib/favourites";
 import { MAX_OFFSET, searchPlaces } from "@/lib/geoapify";
+import { addPhotos } from "@/lib/photos";
 import { checkRateLimit } from "@/lib/rateLimit";
 import { addStars } from "@/lib/reviews";
 
@@ -46,7 +47,7 @@ export async function GET(request) {
       accessibleOnly: params.get("accessible") === "1",
       offset,
     });
-    const [places, favourites] = await Promise.all([addStars(result.places), loadFavouriteIds()]);
+    const [places, favourites] = await Promise.all([addPhotos(result.places).then(addStars), loadFavouriteIds()]);
     return Response.json({
       ...result,
       places: places.map((place) => ({ ...place, favourite: favourites.has(place.id) })),

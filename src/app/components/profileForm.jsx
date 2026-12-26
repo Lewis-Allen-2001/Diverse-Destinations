@@ -4,7 +4,7 @@ import { useUser } from "@clerk/nextjs";
 import Link from "next/link";
 import { useState } from "react";
 import { callApi } from "@/lib/callApi";
-import { cropPicture } from "@/lib/cropPicture";
+import { cropPicture } from "@/lib/preparePicture";
 import { useAction } from "@/lib/useAction";
 import Avatar from "./avatar";
 

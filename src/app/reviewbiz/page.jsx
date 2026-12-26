@@ -1,8 +1,11 @@
 import { auth } from "@clerk/nextjs/server";
 import { SiteError } from "@/lib/errors";
 import { getPlaceDetails, isPlaceId } from "@/lib/geoapify";
+import { addPhotos } from "@/lib/photos";
 import { getOwnProfile } from "@/lib/profiles";
 import { getOwnReview } from "@/lib/reviews";
+import AddPhotoButton from "../components/addPhotoButton";
+import PlacePhoto from "../components/placePhoto";
 import ReviewForm from "../components/reviewForm";
 
 export const metadata = { title: "Leave a review" };
@@ -10,8 +13,8 @@ export const metadata = { title: "Leave a review" };
 async function loadPlace(placeId) {
   const { getToken } = await auth();
   try {
-    const [place, review, profile] = await Promise.all([
-      getPlaceDetails(placeId),
+    const [[place], review, profile] = await Promise.all([
+      getPlaceDetails(placeId).then((details) => addPhotos([details])),
       getOwnReview(getToken, placeId),
       getOwnProfile(getToken),
     ]);
@@ -37,8 +40,14 @@ export default async function LeaveAReview({ searchParams }) {
         <div className="bg-white text-gray-900 p-6 rounded-lg shadow-lg text-left">
           {place && (
             <>
-              <h2 className="break-words text-2xl font-bold">{place.name}</h2>
-              <p className="mb-6">{place.address}</p>
+              <div className="mb-6 flex flex-col gap-4 sm:flex-row">
+                <PlacePhoto photo={place.photo} kind={place.kind} />
+                <div className="min-w-0">
+                  <h2 className="break-words text-2xl font-bold">{place.name}</h2>
+                  <p className="mb-2">{place.address}</p>
+                  {!place.photo && <AddPhotoButton place={{ id: placeId, name: place.name }} />}
+                </div>
+              </div>
               <ReviewForm placeId={placeId} review={review} username={username} />
             </>
           )}

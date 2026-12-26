@@ -19,7 +19,7 @@ const SECTIONS = [
         </p>
         <p>
           Details about places come from OpenStreetMap, which is written by volunteers. Star ratings and reviews come
-          from visitors. We don&apos;t inspect places, and we can&apos;t promise that anything here is right or up to
+          from visitors. Photos come from visitors and Wikimedia Commons, and may be out of date. We don&apos;t inspect places, and we can&apos;t promise that anything here is right or up to
           date.
         </p>
       </>
@@ -49,8 +49,8 @@ const SECTIONS = [
           <li>belongs to someone else, such as a photo you don&apos;t have permission to use</li>
         </ul>
         <p>
-          What you write stays yours. By posting it, you let us show it on this site for as long as it&apos;s here. If
-          you delete it, we stop.
+          What you write and the photos you send stay yours. By posting them, you let us show them on this site for as long as they&apos;re here.
+          If you delete them, we stop.
         </p>
       </>
     ),

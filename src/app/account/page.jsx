@@ -2,9 +2,11 @@ import { auth } from "@clerk/nextjs/server";
 import Link from "next/link";
 import { SiteError } from "@/lib/errors";
 import { getFavourites } from "@/lib/favourites";
+import { addPhotos, getOwnPhotos } from "@/lib/photos";
 import { getOwnProfile } from "@/lib/profiles";
 import { addStars, getOwnReviews } from "@/lib/reviews";
 import DeleteAccountButton from "../components/deleteAccountButton";
+import OwnPhotos from "../components/ownPhotos";
 import PlaceCard from "../components/placeCard";
 import ProfileForm from "../components/profileForm";
 import ReviewList from "../components/reviewList";
@@ -15,12 +17,13 @@ export const metadata = { title: "My account" };
 async function loadAccount() {
   const { getToken } = await auth();
   try {
-    const [profile, favourites, reviews] = await Promise.all([
+    const [profile, favourites, reviews, photos] = await Promise.all([
       getOwnProfile(getToken),
-      getFavourites(getToken).then(addStars),
+      getFavourites(getToken).then(addPhotos).then(addStars),
       getOwnReviews(getToken),
+      getOwnPhotos(getToken),
     ]);
-    return { profile, favourites, reviews };
+    return { profile, favourites, reviews, photos };
   } catch (error) {
     if (error instanceof SiteError) return { error: error.message };
     throw error;
@@ -49,7 +52,7 @@ function FindPlaces() {
 
 // src/proxy.ts makes sure people are signed in.
 export default async function Account() {
-  const { profile, favourites, reviews, error } = await loadAccount();
+  const { profile, favourites, reviews, photos, error } = await loadAccount();
 
   return (
     <main className="bg-gradient-to-r from-purple-700 via-pink-700 to-red-700 min-h-screen py-10 px-4">
@@ -83,6 +86,12 @@ export default async function Account() {
                 <p>You haven&apos;t written any reviews yet. <FindPlaces /> you&apos;ve been to and tell people about it.</p>
               )}
             </Section>
+
+            {photos.length > 0 && (
+              <Section title="My photos">
+                <OwnPhotos photos={photos} />
+              </Section>
+            )}
           </>
         )}
 
@@ -92,7 +101,7 @@ export default async function Account() {
 
         <Section title="Delete my account">
           <p className="mb-4">
-            This deletes your account, profile, reviews and favourites for good. It can&apos;t be undone.
+            This deletes your account, profile, reviews, photos and favourites for good. It can&apos;t be undone.
           </p>
           <DeleteAccountButton />
         </Section>

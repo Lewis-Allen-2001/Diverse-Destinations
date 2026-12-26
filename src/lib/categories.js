@@ -30,3 +30,13 @@ export const CATEGORIES = {
     geoapify: "amenity.toilet",
   },
 };
+
+// Which of these a place is, from its Geoapify categories, or null.
+export function kindOfPlace(categories = []) {
+  for (const [kind, { geoapify }] of Object.entries(CATEGORIES)) {
+    if (geoapify.split(",").some((name) => categories.some((own) => own === name || own.startsWith(`${name}.`)))) {
+      return kind;
+    }
+  }
+  return null;
+}

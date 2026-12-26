@@ -1,7 +1,8 @@
 // Server-side only: this file reads the secret API key, so only import it from
 // API routes, never from a "use client" component.
-import { CATEGORIES } from "./categories";
+import { CATEGORIES, kindOfPlace } from "./categories";
 import { SiteError } from "./errors";
+import { readWikiLink } from "./wikimedia";
 
 const BASE_URL = "https://api.geoapify.com";
 const ONE_DAY = 60 * 60 * 24;
@@ -103,6 +104,8 @@ export async function searchPlaces({ query, category, accessibleOnly, offset }) 
         lat: p.lat,
         lon: p.lon,
         wheelchair: wheelchairFromCategories(p.categories ?? []),
+        kind: category,
+        wiki: readWikiLink(p.datasource?.raw ?? {}),
       }))
       .filter((place) => place.name),
   };
@@ -192,5 +195,7 @@ export async function getPlaceDetails(id) {
     openingHours: typeof p.opening_hours === "string" ? p.opening_hours : null,
     phone: typeof p.contact?.phone === "string" ? p.contact.phone : null,
     website: safeWebsite(p.website),
+    kind: kindOfPlace(p.categories),
+    wiki: readWikiLink({ wikidata: p.wikidata, ...p.datasource?.raw }),
   };
 }

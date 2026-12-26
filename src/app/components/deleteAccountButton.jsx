@@ -70,6 +70,7 @@ export default function DeleteAccountButton() {
           <ul className="mt-2 list-disc space-y-2 pl-6">
             <li>Your profile and picture will be deleted, and someone else could take your username.</li>
             <li>All your reviews will be deleted, and will stop counting towards star ratings.</li>
+            <li>Your photos of places will be deleted.</li>
             <li>Your list of favourites will be deleted.</li>
             <li>You&apos;ll be signed out, and won&apos;t be able to sign in to this account again.</li>
           </ul>

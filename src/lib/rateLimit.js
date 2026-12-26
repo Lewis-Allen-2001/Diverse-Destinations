@@ -2,7 +2,7 @@
 // everyone. Search shares one daily Geoapify allowance: a new search costs up
 // to 2 credits, so one visitor searching all day at this limit uses about
 // 2,880 of the 3,000 free daily credits.
-const LIMITS = { search: 60, report: 10 };
+const LIMITS = { search: 60, report: 10, photo: 10 };
 const WINDOW_MS = 60 * 60 * 1000;
 
 // Kept in memory: it resets on restart, and each server instance counts
