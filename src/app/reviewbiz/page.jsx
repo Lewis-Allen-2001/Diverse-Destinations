@@ -28,7 +28,7 @@ export default async function LeaveAReview({ searchParams }) {
   const { place, review, username, error } = isPlaceId(placeId) ? await loadPlace(placeId) : {};
 
   return (
-    <main className="bg-gradient-to-r from-purple-400 via-pink-500 to-red-500 min-h-screen py-10 px-4">
+    <main className="bg-gradient-to-r from-purple-700 via-pink-700 to-red-700 min-h-screen py-10 px-4">
       <div className="max-w-3xl mx-auto">
         <div className="text-center text-white mb-6">
           <h1 className="text-4xl font-bold mb-4">Leave A Review</h1>
@@ -44,7 +44,7 @@ export default async function LeaveAReview({ searchParams }) {
           )}
           {error && <p role="alert" className="font-semibold text-red-800">{error}</p>}
           {!place && !error && <p>Find the place you visited first, then choose &quot;Leave a review&quot; next to it.</p>}
-          <a href="/locations" className="mt-6 inline-block text-blue-700 font-semibold underline focus:outline-none focus:ring-2 focus:ring-blue-600">Find a place</a>
+          <a href="/locations" className="mt-6 inline-block text-blue-700 font-semibold underline focus:outline-hidden focus:ring-2 focus:ring-blue-600">Find a place</a>
         </div>
       </div>
     </main>

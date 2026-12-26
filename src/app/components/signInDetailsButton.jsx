@@ -16,7 +16,7 @@ export default function SignInDetailsButton() {
           appearance: { elements: { profileSection__profile: HIDDEN, profileSection__danger: HIDDEN } },
         })
       }
-      className="border border-blue-700 text-blue-700 font-semibold py-2 px-4 rounded-lg hover:bg-blue-50 focus:outline-none focus:ring-2 focus:ring-blue-600"
+      className="border border-blue-700 text-blue-700 font-semibold py-2 px-4 rounded-lg hover:bg-blue-50 focus:outline-hidden focus:ring-2 focus:ring-blue-600"
     >
       Change sign-in details
     </button>

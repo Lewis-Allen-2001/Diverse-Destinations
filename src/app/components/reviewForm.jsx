@@ -68,7 +68,7 @@ export default function ReviewForm({ placeId, review, username }) {
         You can change this in{" "}
         <Link
           href="/account"
-          className="text-blue-700 font-semibold underline focus:outline-none focus:ring-2 focus:ring-blue-600"
+          className="text-blue-700 font-semibold underline focus:outline-hidden focus:ring-2 focus:ring-blue-600"
         >
           your account
         </Link>
@@ -106,7 +106,7 @@ export default function ReviewForm({ placeId, review, username }) {
           maxLength={MAX_COMMENT_LENGTH}
           value={values.comment}
           onChange={(event) => setValue("comment", event.target.value)}
-          className="w-full border border-gray-500 rounded-lg py-2 px-3 focus:outline-none focus:ring-2 focus:ring-blue-600"
+          className="w-full border border-gray-500 rounded-lg py-2 px-3 focus:outline-hidden focus:ring-2 focus:ring-blue-600"
         />
       </div>
 
@@ -114,7 +114,7 @@ export default function ReviewForm({ placeId, review, username }) {
         <button
           type="submit"
           disabled={busy}
-          className="bg-blue-700 text-white font-semibold py-2 px-4 rounded-lg hover:bg-blue-800 disabled:bg-gray-600 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-600"
+          className="bg-blue-700 text-white font-semibold py-2 px-4 rounded-lg hover:bg-blue-800 disabled:bg-gray-600 focus:outline-hidden focus:ring-2 focus:ring-offset-2 focus:ring-blue-600"
         >
           {hasReview ? "Update review" : "Save review"}
         </button>
@@ -123,7 +123,7 @@ export default function ReviewForm({ placeId, review, username }) {
             type="button"
             disabled={busy}
             onClick={handleDelete}
-            className="border border-red-800 text-red-800 font-semibold py-2 px-4 rounded-lg hover:bg-red-50 focus:outline-none focus:ring-2 focus:ring-red-800"
+            className="border border-red-800 text-red-800 font-semibold py-2 px-4 rounded-lg hover:bg-red-50 focus:outline-hidden focus:ring-2 focus:ring-red-800"
           >
             Delete review
           </button>

@@ -1,29 +1,29 @@
+import Link from "next/link";
+import { SignedIn, SignedOut, SignInButton, SignUpButton, UserButton } from "@clerk/nextjs";
 
-import Link from "next/link"
-import {SignedIn, SignedOut, SignInButton, SignUpButton, UserButton } from '@clerk/nextjs'
+const BUTTON =
+  "rounded-lg bg-white px-3 py-1 font-semibold text-blue-800 hover:bg-blue-200 focus:outline-hidden focus:ring-2 focus:ring-offset-2 focus:ring-offset-blue-800 focus:ring-white";
 
 export default function Header() {
-    return(
-    <>
-<div   style={{
-    padding: '10px',
-    display: 'flex',
-    alignItems: 'center',
-    justifyContent: 'space-between',
-    gap: '10px',
-    backgroundColor: '#1E77D7', 
-  }}>       
-     <SignedOut>
-              <SignInButton />
-              <SignUpButton />
-            </SignedOut>
-            <SignedIn>
-              <div className="flex items-center gap-3">
-                <UserButton userProfileMode="navigation" userProfileUrl="/account" />
-                <Link href="/account" className="rounded-lg bg-white px-3 py-1 font-semibold text-blue-800 hover:bg-blue-200 focus:outline-none focus:ring-2 focus:ring-white">My account</Link>
-              </div>
-            </SignedIn>
-</div>
-</> 
-    )
-};
+  return (
+    <header className="bg-blue-800 p-2.5">
+      {/* Keeps the same height while Clerk loads, so the page doesn't jump. */}
+      <div className="flex min-h-8 items-center justify-between gap-3">
+        <SignedOut>
+          <SignInButton>
+            <button type="button" className={BUTTON}>Sign in</button>
+          </SignInButton>
+          <SignUpButton>
+            <button type="button" className={BUTTON}>Sign up</button>
+          </SignUpButton>
+        </SignedOut>
+        <SignedIn>
+          <div className="flex items-center gap-3">
+            <UserButton userProfileMode="navigation" userProfileUrl="/account" />
+            <Link href="/account" className={BUTTON}>My account</Link>
+          </div>
+        </SignedIn>
+      </div>
+    </header>
+  );
+}

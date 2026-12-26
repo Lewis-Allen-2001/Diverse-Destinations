@@ -1,10 +1,12 @@
 import Link from "next/link";
 import { mapUrl, monthAndYear } from "@/lib/format";
 import { REVIEW_QUESTIONS } from "@/lib/reviewQuestions";
+import ReportButton from "./reportButton";
 
-const LINK = "text-blue-700 font-semibold underline focus:outline-none focus:ring-2 focus:ring-blue-600";
+const LINK = "text-blue-700 font-semibold underline focus:outline-hidden focus:ring-2 focus:ring-blue-600";
 
-// One person's reviews, for their public profile and their account page.
+// One person's reviews. canEdit is for their own account page, where they can
+// change them. On their public profile, other people can report them instead.
 export default function ReviewList({ reviews, canEdit = false }) {
   return (
     <ul className="grid gap-4">
@@ -33,6 +35,7 @@ export default function ReviewList({ reviews, canEdit = false }) {
             <a href={mapUrl(review)} target="_blank" rel="noopener noreferrer" className={LINK}>
               View map<span className="sr-only"> of {review.place_name} (opens in a new tab)</span>
             </a>
+            {!canEdit && <ReportButton reviewId={review.id} about={`of ${review.place_name}`} />}
           </div>
         </li>
       ))}

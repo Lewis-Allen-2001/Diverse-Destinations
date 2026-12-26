@@ -164,7 +164,7 @@ export default function PlaceSearch() {
             minLength={2}
             maxLength={100}
             autoComplete="off"
-            className="w-full border border-gray-500 rounded-lg py-2 px-3 focus:outline-none focus:ring-2 focus:ring-blue-600"
+            className="w-full border border-gray-500 rounded-lg py-2 px-3 focus:outline-hidden focus:ring-2 focus:ring-blue-600"
           />
         </div>
         <div>
@@ -172,7 +172,7 @@ export default function PlaceSearch() {
           <select
             id="category"
             name="category"
-            className="w-full border border-gray-500 rounded-lg py-2 px-3 bg-white focus:outline-none focus:ring-2 focus:ring-blue-600"
+            className="w-full border border-gray-500 rounded-lg py-2 px-3 bg-white focus:outline-hidden focus:ring-2 focus:ring-blue-600"
           >
             {Object.entries(CATEGORIES).map(([key, { label }]) => (
               <option key={key} value={key}>{label}</option>
@@ -186,7 +186,7 @@ export default function PlaceSearch() {
         <button
           type="submit"
           disabled={loading}
-          className="bg-blue-700 text-white font-semibold py-2 px-4 rounded-lg hover:bg-blue-800 disabled:bg-gray-600 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-600"
+          className="bg-blue-700 text-white font-semibold py-2 px-4 rounded-lg hover:bg-blue-800 disabled:bg-gray-600 focus:outline-hidden focus:ring-2 focus:ring-offset-2 focus:ring-blue-600"
         >
           Search
         </button>
@@ -213,7 +213,7 @@ export default function PlaceSearch() {
           type="button"
           disabled={loading}
           onClick={showMore}
-          className="mt-4 border border-blue-700 text-blue-700 font-semibold py-2 px-4 rounded-lg hover:bg-blue-50 disabled:text-gray-600 disabled:border-gray-600 focus:outline-none focus:ring-2 focus:ring-blue-600"
+          className="mt-4 border border-blue-700 text-blue-700 font-semibold py-2 px-4 rounded-lg hover:bg-blue-50 disabled:text-gray-600 disabled:border-gray-600 focus:outline-hidden focus:ring-2 focus:ring-blue-600"
         >
           Show more places
         </button>

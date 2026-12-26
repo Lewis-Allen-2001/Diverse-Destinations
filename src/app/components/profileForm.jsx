@@ -9,7 +9,7 @@ import { useAction } from "@/lib/useAction";
 import Avatar from "./avatar";
 
 const OUTLINE_BUTTON =
-  "border border-blue-700 text-blue-700 font-semibold py-2 px-4 rounded-lg hover:bg-blue-50 focus:outline-none focus:ring-2 focus:ring-blue-600";
+  "border border-blue-700 text-blue-700 font-semibold py-2 px-4 rounded-lg hover:bg-blue-50 focus:outline-hidden focus:ring-2 focus:ring-blue-600";
 
 function saveProfile(profile) {
   return callApi("/api/profile", { method: "PUT", body: profile });
@@ -119,7 +119,7 @@ export default function ProfileForm({ profile }) {
           aria-describedby="username-hint"
           value={username}
           onChange={(event) => setUsername(event.target.value.toLowerCase())}
-          className="w-full max-w-sm border border-gray-500 rounded-lg py-2 px-3 focus:outline-none focus:ring-2 focus:ring-blue-600"
+          className="w-full max-w-sm border border-gray-500 rounded-lg py-2 px-3 focus:outline-hidden focus:ring-2 focus:ring-blue-600"
         />
         <p id="username-hint" className="mt-1 text-sm text-gray-700">
           3 to 20 characters. You can use letters, numbers, - and _.
@@ -154,14 +154,14 @@ export default function ProfileForm({ profile }) {
           <button
             type="submit"
             disabled={busy}
-            className="bg-blue-700 text-white font-semibold py-2 px-4 rounded-lg hover:bg-blue-800 disabled:bg-gray-600 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-600"
+            className="bg-blue-700 text-white font-semibold py-2 px-4 rounded-lg hover:bg-blue-800 disabled:bg-gray-600 focus:outline-hidden focus:ring-2 focus:ring-offset-2 focus:ring-blue-600"
           >
             Save profile
           </button>
           {saved?.isPublic && !saved.hidden && (
             <Link
               href={`/users/${saved.username}`}
-              className="text-blue-700 font-semibold underline focus:outline-none focus:ring-2 focus:ring-blue-600"
+              className="text-blue-700 font-semibold underline focus:outline-hidden focus:ring-2 focus:ring-blue-600"
             >
               View my public profile
             </Link>

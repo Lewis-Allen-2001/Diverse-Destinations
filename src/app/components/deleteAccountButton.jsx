@@ -8,7 +8,7 @@ import { useAction } from "@/lib/useAction";
 const SIGN_OUT_TIMEOUT_MS = 5000;
 
 const RED_BUTTON =
-  "border border-red-800 text-red-800 font-semibold py-2 px-4 rounded-lg hover:bg-red-50 disabled:border-gray-600 disabled:text-gray-600 focus:outline-none focus:ring-2 focus:ring-red-800";
+  "border border-red-800 text-red-800 font-semibold py-2 px-4 rounded-lg hover:bg-red-50 disabled:border-gray-600 disabled:text-gray-600 focus:outline-hidden focus:ring-2 focus:ring-red-800";
 
 export default function DeleteAccountButton() {
   const { signOut } = useClerk();
@@ -79,7 +79,7 @@ export default function DeleteAccountButton() {
           <button
             type="button"
             onClick={() => dialog.current.close()}
-            className="bg-blue-700 text-white font-semibold py-2 px-4 rounded-lg hover:bg-blue-800 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-600"
+            className="bg-blue-700 text-white font-semibold py-2 px-4 rounded-lg hover:bg-blue-800 focus:outline-hidden focus:ring-2 focus:ring-offset-2 focus:ring-blue-600"
           >
             Keep my account
           </button>
