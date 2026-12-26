@@ -30,9 +30,17 @@ Anyone can read reviews. Signed-in people can leave one review per place, and ch
 
 The search results show star ratings for each place, worked out from its reviews: physical access (step-free access and accessible toilet) and sensory comfort (quiet space, noise, lighting and crowds). The best answer scores 5, the middle one 3 and the worst 1, and each rating is the average. "Not sure" is skipped. The overall rating is the average of the two, and only shows once both have been rated. The scoring is in the newest version of the `get_place_stars` function in `supabase/migrations`.
 
-To take a review off the site, open the `reviews` table in Supabase and set `hidden` to true.
+## Admin page
 
-Anyone can report a review. To see reports, run `select * from private.reported_reviews;` in the Supabase SQL Editor. Once you've dealt with one, delete it from the `reports` table. The site doesn't email you about new reports yet, so check regularly.
+Admins see an **Admin** link next to "My account", with how many things need looking at. The page is at `/admin`, and shows reported reviews and photos, new photos to check, and anything that's been hidden. Everyone else gets "Page not found". The site doesn't send emails about new reports or photos, so look regularly.
+
+To make someone an admin, copy their user ID from the [Clerk Dashboard](https://dashboard.clerk.com) and run this in the Supabase SQL Editor. Clerk's development and live versions have different IDs for the same person.
+
+```sql
+insert into private.admins (user_id) values ('user_...');
+```
+
+To close someone's account, find their `user_id` in the `reviews`, `profiles` or `place_photos` table and delete them as described under "Accounts".
 
 ## Accounts
 
@@ -42,29 +50,33 @@ Reviews are anonymous unless the person makes their profile public. Then their u
 
 Clerk stores pictures and sign-in details. Usernames and favourites are in the `profiles` and `favourites` tables in Supabase.
 
-People can delete their account from the same page. That removes their profile, reviews, photos and favourites from Supabase, then their Clerk account. To make it the only way, turn off "Allow users to delete their accounts" in the [Clerk Dashboard](https://dashboard.clerk.com/~/user-authentication/user-and-authentication?user_auth_tab=user-profile). If you delete someone from the Clerk Dashboard yourself, delete their rows from the `profiles`, `reviews` and `favourites` tables too, and remove their photos as described below.
+People can delete their account from the same page. That removes their profile, reviews, photos and favourites from Supabase, then their Clerk account. To make it the only way, turn off "Allow users to delete their accounts" in the [Clerk Dashboard](https://dashboard.clerk.com/~/user-authentication/user-and-authentication?user_auth_tab=user-profile). If you delete someone from the Clerk Dashboard yourself, delete their rows from the `profiles`, `reviews` and `favourites` tables too, and delete their files from the `place-photos` bucket and rows from `place_photos`.
 
-To take a profile off the site, open the `profiles` table in Supabase and set `hidden` to true. Their reviews stay, but become anonymous.
+Hiding a profile on the admin page keeps its reviews on the site, but makes them anonymous.
 
 ## Photos of places
 
 Well-known places show a photo from Wikimedia Commons, with the photographer's name and licence. It's found through the link OpenStreetMap has to Wikidata, so no key is needed.
 
-Signed-in people can send in a photo of a place that doesn't have one. Nobody else can see it until you approve it:
-
-1. In Supabase, open the `place_photos` table and find the rows where `approved` is false.
-2. Look at the photo in Storage, in the `place-photos` bucket. Its file name is the row's `id`.
-3. If it's fine, set `approved` to true. If not, delete the file and then the row.
+Signed-in people can send in a photo of a place that doesn't have one. Nobody else can see it until an admin puts it on the site.
 
 If you delete an approved photo, it can take up to two hours to disappear for everyone.
 
 To stay inside Supabase's free plan, photos are shrunk to 800 pixels and 300 KB at most, each person can have 5 waiting to be checked, and the site stops taking new ones at 2,000. The limits are in `supabase/migrations`. You can see how much you're using in Supabase under your organization's **Usage** page.
 
-Visitors' photos are shown instead of Wikimedia ones. The site doesn't email you about new photos yet, so check regularly.
+Visitors' photos are shown instead of Wikimedia ones.
 
 ## Privacy and terms
 
-`/privacy` and `/terms` are drafts. Before going live, fill in your details and set `IS_DRAFT` to false in `src/lib/siteDetails.js`, and have both pages checked. If you add a new service or start collecting something new, update the privacy page too.
+`/privacy` and `/terms` are drafts. New people have to tick a box agreeing to them, which is set in the Clerk Dashboard under **Legal**. Before going live:
+
+- Add a contact email in `src/lib/siteDetails.js`, have both pages checked, then set `IS_DRAFT` to false there.
+- Put the site's real address in Clerk's **Legal** settings, instead of `http://localhost:3000`.
+- Use the ICO's [fee checker](https://ico.org.uk/fee-checker) to see whether you need to pay the data protection fee.
+- Use [Ofcom's guide for small services](https://www.ofcom.org.uk/online-safety/illegal-and-harmful-content/helping-small-services-navigate-the-online-safety-act) to check whether the Online Safety Act applies, and do a risk assessment if it does.
+- Read the [short guide to publishing reviews](https://www.gov.uk/government/publications/fake-reviews-cma208/short-guide-for-businesses-publishing-consumer-reviews-and-complying-with-consumer-protection-law), which covers fake reviews.
+
+If you add a new service or start collecting something new, update the privacy page too.
 
 ## Setting up Supabase
 

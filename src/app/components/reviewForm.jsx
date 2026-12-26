@@ -110,6 +110,13 @@ export default function ReviewForm({ placeId, review, username }) {
         />
       </div>
 
+      <p className="text-sm text-gray-700">
+        Please only review places you&apos;ve been to yourself. We don&apos;t allow{" "}
+        <a href="/terms" className="font-semibold text-blue-700 underline focus:outline-hidden focus:ring-2 focus:ring-blue-600">
+          fake or paid-for reviews
+        </a>.
+      </p>
+
       <div className="flex flex-wrap gap-4">
         <button
           type="submit"

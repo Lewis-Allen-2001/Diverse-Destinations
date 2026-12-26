@@ -87,7 +87,7 @@ export default function PlaceReviews({ placeId }) {
             <li key={review.id} className="border-l-4 border-gray-300 pl-3">
               <Reviewer review={review} />
               <p className="mt-1 whitespace-pre-line break-words">{review.comment}</p>
-              <ReportButton reviewId={review.id} about={review.username ? `by ${review.username}` : `starting “${review.comment.slice(0, 40)}”`} />
+              <div className="text-sm"><ReportButton type="review" id={review.id} about={review.username ? `the review by ${review.username}` : `the review starting “${review.comment.slice(0, 40)}”`} /></div>
             </li>
           ))}
         </ul>

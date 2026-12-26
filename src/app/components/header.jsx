@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { SignedIn, SignedOut, SignInButton, SignUpButton, UserButton } from "@clerk/nextjs";
+import AdminLink from "./adminLink";
 
 const BUTTON =
   "rounded-lg bg-white px-3 py-1 font-semibold text-blue-800 hover:bg-blue-200 focus:outline-hidden focus:ring-2 focus:ring-offset-2 focus:ring-offset-blue-800 focus:ring-white";
@@ -18,9 +19,10 @@ export default function Header() {
           </SignUpButton>
         </SignedOut>
         <SignedIn>
-          <div className="flex items-center gap-3">
+          <div className="flex flex-wrap items-center gap-3">
             <UserButton userProfileMode="navigation" userProfileUrl="/account" />
             <Link href="/account" className={BUTTON}>My account</Link>
+            <AdminLink className={BUTTON} />
           </div>
         </SignedIn>
       </div>

@@ -3,7 +3,7 @@ import { clerkMiddleware, createRouteMatcher } from '@clerk/nextjs/server'
 // Everything is public except the routes listed here, which need an account.
 // API routes are not listed because they check for themselves, so that they can
 // send back a clear error message instead of a redirect.
-const needsAccount = createRouteMatcher(['/account(.*)', '/reviewbiz(.*)'])
+const needsAccount = createRouteMatcher(['/account(.*)', '/admin(.*)', '/reviewbiz(.*)'])
 
 export default clerkMiddleware(async (auth, req) => {
   if (needsAccount(req)) {

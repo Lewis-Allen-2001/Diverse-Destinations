@@ -66,7 +66,7 @@ export async function getOwnReviews(getToken) {
   return check(
     await supabase(getToken)
       .from("reviews")
-      .select(`id, updated_at, ${PLACE_COLUMNS}, ${ANSWER_COLUMNS}`)
+      .select(`id, updated_at, hidden, ${PLACE_COLUMNS}, ${ANSWER_COLUMNS}`)
       .order("updated_at", { ascending: false })
   );
 }

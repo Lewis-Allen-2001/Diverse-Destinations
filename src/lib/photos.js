@@ -37,7 +37,7 @@ async function getVisitorPhotos(placeIds) {
       .abortSignal(AbortSignal.timeout(TIMEOUT_MS))
   );
   return new Map(
-    rows.map((row) => [row.place_id, { src: `/api/photos/${row.id}`, alt: row.description, credit: { text: "a visitor" } }])
+    rows.map((row) => [row.place_id, { id: row.id, src: `/api/photos/${row.id}`, alt: row.description, credit: { text: "a visitor" } }])
   );
 }
 
@@ -133,15 +133,19 @@ export async function getOwnPhotos(getToken) {
   );
 }
 
-// The files go first, because the rules look at the rows to see whose they are.
-export async function removePhotos(getToken, photoIds) {
-  if (photoIds.length === 0) return;
-  const client = supabase(getToken);
-  const { data, error } = await client.storage.from(BUCKET).remove(photoIds.map(fileName));
+// The rules only let people remove their own files, unless they're an admin.
+export async function removePhotoFiles(getToken, photoIds) {
+  const { data, error } = await supabase(getToken).storage.from(BUCKET).remove(photoIds.map(fileName));
   if (error) {
     console.error(`Supabase storage: ${error.message}`);
     throw new SiteError("Something went wrong on our side. Please try again.", 502);
   }
   for (const { name } of data) kept.delete(name.replace(".jpg", ""));
-  check(await client.from("place_photos").delete().in("id", photoIds));
+}
+
+// The files go first, because the rules look at the rows to see whose they are.
+export async function removePhotos(getToken, photoIds) {
+  if (photoIds.length === 0) return;
+  await removePhotoFiles(getToken, photoIds);
+  check(await supabase(getToken).from("place_photos").delete().in("id", photoIds));
 }
