@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import { useState } from "react";
+import ReportButton from "./reportButton";
 
 // Shown for places without a photo: a cup, a bed, a tree and so on.
 const DRAWINGS = {
@@ -15,7 +16,8 @@ const DRAWINGS = {
   other: "M12 21c-4-4.5-6.5-7.800-6.5-11a6.5 6.5 0 0 1 13 0c0 3.200-2.5 6.5-6.5 11zM12 12.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5z",
 };
 
-// photo is { src, alt, credit: { text, url } }, or null.
+// photo is { src, alt, credit: { text, url } }, or null. Photos from visitors
+// also have an id, so that people can report them.
 export default function PlacePhoto({ photo, kind }) {
   const [brokenSrc, setBrokenSrc] = useState(null);
 
@@ -42,7 +44,7 @@ export default function PlacePhoto({ photo, kind }) {
         onError={() => setBrokenSrc(photo.src)}
         className="h-48 w-full rounded-lg bg-gray-200 object-cover sm:h-36"
       />
-      <figcaption className="mt-1 text-xs text-gray-700">
+      <figcaption className="mt-1 flex flex-wrap gap-x-3 text-xs text-gray-700">
         {photo.credit.url ? (
           <a
             href={photo.credit.url}
@@ -53,8 +55,9 @@ export default function PlacePhoto({ photo, kind }) {
             Photo: {photo.credit.text}<span className="sr-only"> (opens in a new tab)</span>
           </a>
         ) : (
-          `Photo: ${photo.credit.text}`
+          <span>Photo: {photo.credit.text}</span>
         )}
+        {photo.id && <ReportButton type="photo" id={photo.id} about={`the photo: ${photo.alt}`} />}
       </figcaption>
     </figure>
   );

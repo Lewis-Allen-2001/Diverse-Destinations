@@ -6,8 +6,9 @@ import { MAX_REPORT_LENGTH, REPORT_REASONS } from "@/lib/reportReasons";
 import { useAction } from "@/lib/useAction";
 import Modal from "./modal";
 
-// about finishes the button's name for screen readers, such as "by sam".
-export default function ReportButton({ reviewId, about }) {
+// type is "review" or "photo". about finishes the button's name for screen
+// readers, such as "the review by sam".
+export default function ReportButton({ type, id, about }) {
   const [open, setOpen] = useState(false);
   const [sent, setSent] = useState(false);
 
@@ -17,18 +18,19 @@ export default function ReportButton({ reviewId, about }) {
         <button
           type="button"
           onClick={() => setOpen(true)}
-          className="text-sm text-gray-700 underline focus:outline-hidden focus:ring-2 focus:ring-blue-600"
+          className="text-gray-700 underline focus:outline-hidden focus:ring-2 focus:ring-blue-600"
         >
-          Report<span className="sr-only"> the review {about}</span>
+          Report<span className="sr-only"> {about}</span>
         </button>
       )}
-      <p role="status" className="text-sm font-semibold">
-        {sent && "Thank you. We'll take a look at this review."}
+      <p role="status" className="font-semibold">
+        {sent && `Thank you. We'll take a look at this ${type}.`}
       </p>
       {open && (
-        <Modal title="Report this review" onClose={() => setOpen(false)}>
+        <Modal title={`Report this ${type}`} onClose={() => setOpen(false)}>
           <ReportForm
-            reviewId={reviewId}
+            type={type}
+            reportedId={id}
             onCancel={() => setOpen(false)}
             onSent={() => {
               setSent(true);
@@ -41,7 +43,7 @@ export default function ReportButton({ reviewId, about }) {
   );
 }
 
-function ReportForm({ reviewId, onCancel, onSent }) {
+function ReportForm({ type, reportedId, onCancel, onSent }) {
   const id = useId();
   const { busy, error, run } = useAction();
 
@@ -49,18 +51,18 @@ function ReportForm({ reviewId, onCancel, onSent }) {
     event.preventDefault();
     const body = Object.fromEntries(new FormData(event.currentTarget));
     run(async () => {
-      await callApi(`/api/reviews/${reviewId}/report`, { method: "POST", body });
+      await callApi(`/api/${type}s/${reportedId}/report`, { method: "POST", body });
       onSent();
     });
   }
 
   return (
     <form onSubmit={handleSubmit} className="grid gap-4">
-      <p>We don&apos;t record who sent a report, and the person who wrote the review won&apos;t be told.</p>
+      <p>We don&apos;t record who sent a report, and we won&apos;t tell the person who {type === "photo" ? "took the photo" : "wrote the review"}.</p>
       <fieldset>
         <legend className="mb-2 font-semibold">What&apos;s wrong with it?</legend>
         <div className="grid gap-2">
-          {Object.entries(REPORT_REASONS).map(([value, label]) => (
+          {Object.entries(REPORT_REASONS[type]).map(([value, label]) => (
             <label key={value} className="flex items-center gap-2">
               <input type="radio" name="reason" value={value} required className="h-5 w-5 shrink-0" />
               {label}

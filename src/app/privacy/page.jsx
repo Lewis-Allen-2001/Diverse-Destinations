@@ -44,6 +44,7 @@ const SECTIONS = [
         <ul>
           <li>your email address, and your password in scrambled form if you set one</li>
           <li>your name, email address and picture from Google, if you sign in with Google</li>
+          <li>when you agreed to our terms</li>
           <li>when you sign in, and details of the device and connection you used, to keep your account safe</li>
           <li>your username, your picture, and whether your profile is public</li>
           <li>your reviews, your list of favourites, and any photos of places you send us</li>
@@ -63,6 +64,10 @@ const SECTIONS = [
         <p>
           Anonymous means other visitors can&apos;t see who wrote a review. We can still tell which account it belongs
           to, so that you can change or delete it.
+        </p>
+        <p>
+          If something is reported, the people who run the site look at the review or photo, and at the username and
+          picture shown with it.
         </p>
         <p>Your email address, real name and favourites are never shown to other visitors.</p>
       </>
@@ -88,11 +93,11 @@ const SECTIONS = [
     ),
   },
   {
-    title: "Reporting a review",
+    title: "Reporting a review or photo",
     content: (
       <p>
         We keep the reason and anything you write, but not who sent it. A report is deleted when we&apos;ve dealt with
-        it, or when the review is deleted.
+        it, or when the review or photo is deleted.
       </p>
     ),
   },
